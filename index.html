@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="es">
+<html lang="es" data-ls-claro>
 <head>
 <meta charset="UTF-8">
 <!-- ===== lives-tema v1 (inicio) · 2026-10-14 · modo oscuro opcional. Va al inicio del <head>, antes de lives-cargando.
@@ -612,153 +612,170 @@ html.lsPoOn body>*:not(#lsPo){visibility:hidden!important}
 <style>
 :root{
   --petrol:#0E3B36;--emer:#10B981;--sage:#0F7A5A;--sage-dark:#0B815E;
-  --slate:#4E6B78;--taupe:#B45309;--rose:#DC2626;--amber:#F59E0B;
+  --slate:#4E6B78;--taupe:#B45309;--rose:#DC2626;--tan:#F59E0B;--amber:#F59E0B;
   --warm:#DCE5E2;--warm-light:#F1F6F4;--stone:#5F726C;--card:#fff;
-  --sh:0 1px 3px rgba(14,59,54,.06),0 1px 2px rgba(14,59,54,.04);--sh-h:0 4px 12px rgba(14,59,54,.10);--r:12px;
 }
-*{box-sizing:border-box;}
-body{margin:0;background:var(--warm-light);color:#333;font-family:Calibri,Arial,sans-serif;font-size:14px;line-height:1.45;font-variant-numeric:tabular-nums;}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent;}
+body{margin:0;background:var(--warm-light);color:#333;font-family:Calibri,Arial,sans-serif;font-size:15px;line-height:1.4;padding-bottom:96px;}
 button,input,select,textarea{font-family:inherit;}
-.wrap{width:100%;margin:0 auto;padding:14px clamp(16px,2.2vw,52px) 44px;}
-.bar{display:flex;align-items:center;gap:10px;flex-wrap:wrap;background:var(--card);border-radius:var(--r);box-shadow:var(--sh);padding:10px 14px;margin-bottom:14px;position:sticky;top:0;z-index:15;}
-.bar label.f{display:flex;align-items:center;gap:6px;font-size:12px;color:var(--stone);}
-.bar input[type=date]{font-size:13px;border:1px solid var(--warm);border-radius:8px;padding:6px 8px;color:#333;background:#fff;}
-select{font-size:13.5px;font-weight:700;color:var(--sage);border:1px solid var(--warm);border-radius:8px;padding:7px 12px;background:#fff;cursor:pointer;max-width:260px;}
-.btn{font-size:13px;font-weight:700;border-radius:8px;padding:8px 14px;cursor:pointer;border:1px solid var(--warm);background:#fff;color:var(--sage);}
-.btn:hover{border-color:var(--sage);}
-.btn:disabled{opacity:.45;cursor:default;}
-.btn.pri{background:var(--sage);border-color:var(--sage);color:#fff;}
-.btn.pri:hover{background:var(--sage-dark);}
-.btn.gris,.btn.gris:hover{background:#E5E9E8;border-color:#E5E9E8;color:#7A8784;cursor:not-allowed;}
-.btn.peq{padding:5px 10px;font-size:12px;}
+.wrap{max-width:760px;margin:0 auto;padding:16px 14px;}
+.card{background:#fff;border:1px solid var(--warm);border-radius:10px;padding:16px;margin-bottom:14px;}
+.card h2{font-size:14px;font-weight:700;color:var(--sage-dark);margin:0 0 12px;text-transform:uppercase;letter-spacing:.4px;}
+.lab{display:block;font-size:12px;font-weight:700;color:var(--stone);text-transform:uppercase;letter-spacing:.4px;margin-bottom:5px;}
+.inp{width:100%;font-size:16px;color:#333;background:#fff;border:1.5px solid var(--warm);border-radius:8px;padding:11px 12px;outline:none;}
+.inp:focus{border-color:var(--sage);}
+select.inp{font-weight:700;color:var(--sage);}
+textarea.inp{min-height:70px;resize:vertical;}
+.f{margin-bottom:14px;}
+.f.mal .inp,.f.mal .chips{outline:2px solid var(--rose);outline-offset:1px;border-radius:8px;}
+.f .msgc{display:none;font-size:12px;color:var(--rose);margin-top:4px;}
+.f.mal .msgc{display:block;}
+.dos{display:grid;grid-template-columns:1fr 1fr;gap:0 12px;}
+.btn{display:block;width:100%;background:var(--sage);color:#fff;font-weight:700;font-size:15px;border:none;border-radius:8px;padding:14px;cursor:pointer;}
+.btn:active{background:var(--sage-dark);}
+.btn.sec{background:#fff;border:1.5px solid var(--warm);color:var(--sage);font-size:13.5px;padding:11px;margin-top:8px;}
 .btn.rojo{color:var(--rose);border-color:#F2C4C4;}
-.spacer{margin-left:auto;}
-.lsAcc{display:flex;gap:8px;align-items:center;flex-wrap:wrap;}
-.err{display:none;background:#FBE9E9;border:1px solid var(--rose);border-radius:8px;padding:12px 16px;color:var(--rose);font-size:13px;margin-bottom:14px;}
-.aviso{display:none;background:#FEF3E2;border:1px solid #F5C77E;border-radius:8px;padding:10px 14px;color:#8A4B06;font-size:13px;margin-bottom:14px;}
-.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px;margin-bottom:14px;}
-.kpi{background:var(--card);border-radius:var(--r);box-shadow:var(--sh);overflow:hidden;display:flex;flex-direction:column;}
-.kpi .banda{display:block;height:5px;background:var(--sage);}
-.kpi.neutro .banda{background:var(--slate);} .kpi.pend .banda{background:var(--taupe);}
-.kpi .cuerpo{padding:16px 18px 18px;flex:1;}
-.kpi .l{font-size:11px;font-weight:700;letter-spacing:.5px;text-transform:uppercase;color:var(--stone);}
-.kpi .v{font-size:48px;font-weight:700;line-height:1;color:var(--sage);letter-spacing:-1.5px;margin-top:8px;}
-.kpi.neutro .v{color:var(--slate);} .kpi.pend .v{color:var(--taupe);}
-.kpi .s{font-size:11.5px;color:var(--stone);margin-top:6px;}
-.kpi.hero{background:var(--petrol);} .kpi.hero .banda{background:var(--emer);}
-.kpi.hero .l,.kpi.hero .s{color:#8FB3AC;} .kpi.hero .v{color:#fff;}
-.kpi .avance{height:8px;border-radius:5px;background:rgba(255,255,255,.16);margin-top:12px;overflow:hidden;}
-.kpi .avance i{display:block;height:100%;width:0;background:var(--emer);border-radius:5px;transition:width .9s;}
-.grid{display:grid;grid-template-columns:repeat(12,1fr);gap:14px;}
-.col12{grid-column:span 12;} .col6{grid-column:span 6;}
-@media(max-width:1100px){.col6{grid-column:span 12;}}
-.panel{background:var(--card);border-radius:var(--r);box-shadow:var(--sh);padding:20px 18px 16px;position:relative;overflow:hidden;}
-.panel .tira{position:absolute;left:0;right:0;top:0;height:4px;background:var(--sage);}
-.panel .tira.volumen{background:var(--slate);}
-.panel .pt{font-size:15px;font-weight:700;}
-.panel .ph{font-size:11.5px;color:var(--stone);margin-top:2px;margin-bottom:12px;}
-.tscroll{overflow-x:auto;}
-table{width:100%;border-collapse:collapse;font-size:12.5px;}
-th{text-align:left;font-size:10.5px;text-transform:uppercase;letter-spacing:.5px;color:var(--stone);border-bottom:1px solid var(--warm);padding:8px 6px;white-space:nowrap;}
-td{padding:7px 6px;border-bottom:1px solid var(--warm-light);vertical-align:middle;}
-tr:hover td{background:var(--warm-light);}
-th.n,td.n{text-align:right;white-space:nowrap;}
-td.nw{white-space:nowrap;}
-tr.area td{background:var(--warm-light);font-weight:700;color:var(--petrol);font-size:12px;text-transform:uppercase;letter-spacing:.4px;}
-tr.anulada td{color:#9AA5A2;text-decoration:line-through;}
-tr.anulada td.acc{text-decoration:none;}
+.btn[disabled]{opacity:.45;}
+.btn.gris{background:#E5E9E8;color:#7A8784;}
+.chips{display:flex;gap:8px;flex-wrap:wrap;}
+.chips button{border:1.5px solid var(--warm);background:#fff;border-radius:20px;padding:9px 14px;font-weight:700;font-size:13.5px;color:var(--stone);cursor:pointer;}
+.chips button.on{background:var(--sage);border-color:var(--sage);color:#fff;}
+.resu{font-size:12.5px;color:var(--stone);}
+.resu b{color:var(--sage-dark);font-size:14px;}
+.resu .lin{display:flex;gap:8px;align-items:center;margin-top:8px;flex-wrap:wrap;}
+.peq{background:#fff;border:1.5px solid var(--warm);color:var(--sage);font-weight:700;font-size:12.5px;border-radius:6px;padding:7px 11px;cursor:pointer;}
+.peq.rojo{color:var(--rose);border-color:#F2C4C4;}
+/* secciones del check list */
+.sec{background:#fff;border:1px solid var(--warm);border-radius:10px;margin-bottom:12px;overflow:hidden;}
+.sech{background:var(--sage);color:#fff;padding:11px 14px;display:flex;align-items:center;gap:10px;cursor:pointer;}
+.sech .st{font-size:13.5px;font-weight:700;flex:1;line-height:1.25;}
+.sech .sc{font-size:11.5px;background:rgba(255,255,255,.2);border-radius:20px;padding:3px 9px;white-space:nowrap;}
+.sech .ar{font-size:12px;opacity:.9;}
+.secb{padding:4px 0;}
+.sec.cl .secb{display:none;}
+.sec.falta .sech{background:var(--taupe);}
+.allok{padding:8px 14px 10px;border-bottom:1px solid var(--warm-light);display:flex;gap:8px;flex-wrap:wrap;}
+.it{padding:12px 14px;border-bottom:1px solid var(--warm-light);}
+.it:last-child{border-bottom:none;}
+.it .txt{font-size:13.5px;color:#333;line-height:1.35;margin-bottom:9px;}
+.it .txt b{color:var(--sage-dark);margin-right:5px;}
+.it .txt small{display:block;color:var(--stone);font-size:11.5px;}
+.opts{display:grid;grid-template-columns:1fr 1fr 1fr;gap:7px;}
+.opt{font-size:13.5px;font-weight:700;border:1.5px solid var(--warm);background:#fff;color:var(--stone);border-radius:8px;padding:11px 4px;cursor:pointer;}
+.opt.on.v1{background:var(--sage);border-color:var(--sage);color:#fff;}
+.opt.on.v2{background:var(--sage-dark);border-color:var(--sage-dark);color:#fff;}
+.opt.on.v3{background:var(--slate);border-color:var(--slate);color:#fff;}
+.opt.on.nS{background:var(--sage);border-color:var(--sage);color:#fff;}
+.opt.on.nA{background:var(--amber);border-color:var(--amber);color:#fff;}
+.opt.on.nN{background:var(--rose);border-color:var(--rose);color:#fff;}
+.modos{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;padding:12px 14px;border-bottom:1px solid var(--warm-light);}
+.modo{border:1.5px solid var(--warm);background:#fff;border-radius:10px;padding:12px 6px;cursor:pointer;text-align:center;color:var(--sage-dark);font-weight:700;font-size:13px;}
+.modo span{display:block;font-size:22px;margin-bottom:4px;}
+.firmo{display:flex;align-items:center;gap:10px;padding:9px 14px;border-bottom:1px solid var(--warm-light);}
+.firmo .nm{flex:1;font-weight:700;font-size:14px;}
+.firmo .nm small{display:block;font-weight:400;color:var(--stone);font-size:11.5px;}
+.firmo .ok{color:var(--sage);font-weight:700;}
+.vacia{padding:14px;color:var(--stone);font-size:13px;text-align:center;}
+.firmaMini{height:52px;border:1.5px dashed var(--warm);border-radius:8px;display:flex;align-items:center;justify-content:center;background:#fff;cursor:pointer;color:var(--stone);font-size:13px;padding:2px 6px;}
+.firmaMini img{max-height:46px;max-width:220px;}
+.foot{position:fixed;bottom:0;left:0;right:0;background:#fff;border-top:1px solid var(--warm);padding:10px 14px;z-index:40;box-shadow:0 -2px 10px rgba(0,0,0,.07);}
+.foot .in{max-width:760px;margin:0 auto;display:flex;align-items:center;gap:12px;}
+.prog{flex:1;}
+.prog .pt{font-size:11.5px;color:var(--stone);font-weight:700;display:flex;justify-content:space-between;margin-bottom:4px;}
+.prog .pt b{color:var(--sage);font-size:14px;}
+.pbar{height:7px;background:var(--warm-light);border-radius:4px;overflow:hidden;}
+.pbar i{display:block;height:100%;background:var(--sage);width:0;transition:width .2s;}
+.foot .btn{width:auto;padding:13px 22px;flex:none;}
+.msg{border-radius:8px;padding:12px 14px;font-size:13px;margin-bottom:14px;display:none;}
+.msg.err{background:#FBE9E9;border:1px solid var(--rose);color:#B91C1C;}
+.msg.warn{background:#FEF6E7;border:1px solid var(--tan);color:#92400E;}
+.msg.show{display:block;}
+.hide{display:none!important;}
+.done{text-align:center;padding:30px 18px;}
+.done .big{font-size:52px;color:var(--sage);line-height:1;}
+.done h2{font-size:19px;color:var(--sage-dark);margin:12px 0 6px;text-transform:none;letter-spacing:0;}
+.done p{font-size:13.5px;color:var(--stone);margin:0 0 6px;}
+.reg{display:flex;gap:10px;align-items:center;padding:10px 0;border-bottom:1px solid var(--warm-light);}
+.reg:last-child{border-bottom:none;}
+.reg .tx{flex:1;font-size:13px;}
+.reg .tx b{display:block;font-size:14px;color:#333;}
+.reg .tx small{color:var(--stone);}
+.reg.anulada .tx{color:#9AA5A2;text-decoration:line-through;}
+.est{font-size:11px;font-weight:700;padding:2px 9px;border-radius:20px;white-space:nowrap;display:inline-block;}
+.est.ab{background:#FEF3E2;color:var(--taupe);} .est.ac{background:#E7F4EF;color:var(--sage-dark);} .est.an{background:#FBE9E9;color:var(--rose);}
 .st{font-size:11px;font-weight:700;padding:2px 9px;border-radius:20px;white-space:nowrap;display:inline-block;}
 .st.S{background:#E7F4EF;color:var(--sage-dark);} .st.A{background:#FEF3E2;color:var(--taupe);} .st.N{background:#FBE9E9;color:var(--rose);}
-.st.x{background:var(--warm-light);color:var(--stone);}
-.prog{height:8px;background:var(--warm-light);border-radius:4px;overflow:hidden;min-width:70px;}
-.prog i{display:block;height:100%;background:var(--sage);}
+#dlg .pie .btn:not(.pri),.vpie .btn:not(.pri){background:#fff;border:1.5px solid var(--warm);color:var(--sage);}
+.vent.chica{width:min(400px,100%);}
+#qSel{width:100%;font-size:16px;padding:10px;border:1.5px solid var(--warm);border-radius:8px;}
 .lsTope500{font-size:12px;color:#5F726C;text-align:center;padding:8px 0;}
-.sinfilas{font-size:13px;color:var(--stone);padding:14px 4px;}
-.evo{white-space:nowrap;}
-.evo .st{margin-right:2px;}
 
-/* ventana */
+/* asistencia: buscar nombre y firmar (link, tomar asistencia o pasar el dispositivo) */
+#asi{position:fixed;inset:0;z-index:1100;background:var(--warm-light);display:none;flex-direction:column;}
+#asi.on{display:flex;}
+#asi.pagina{position:static;display:flex;min-height:100vh;}
+#asi .acab{background:#fff;border-bottom:1px solid var(--warm);padding:12px 14px;display:flex;align-items:center;gap:10px;}
+#asi .acab .tt{flex:1;}
+#asi .acab .tt b{display:block;color:var(--petrol);font-size:16px;}
+#asi .acab .tt small{color:var(--stone);font-size:12.5px;}
+#asi .acuerpo{flex:1;overflow:auto;padding:14px;max-width:760px;width:100%;margin:0 auto;}
+#asi .busca{font-size:18px;padding:14px;}
+#asi .lista{margin-top:10px;}
+#asi .nom{display:flex;align-items:center;gap:10px;width:100%;text-align:left;background:#fff;border:1.5px solid var(--warm);border-radius:10px;padding:13px 14px;margin-bottom:8px;cursor:pointer;font-size:15px;color:#333;}
+#asi .nom b{flex:1;font-size:15.5px;}
+#asi .nom small{color:var(--stone);font-size:12px;}
+#asi .nom.ya{opacity:.55;cursor:default;}
+#asi .nom.ya::after{content:'✓ ya firmó';color:var(--sage);font-weight:700;font-size:12.5px;}
+#asi .gracias{text-align:center;padding:50px 16px;}
+#asi .gracias .big{font-size:64px;color:var(--sage);line-height:1;}
+#asi .gracias h2{color:var(--petrol);font-size:22px;margin:12px 0 6px;}
+#asi .gracias p{color:var(--stone);font-size:14px;}
+#asi .cuenta{font-size:12.5px;color:var(--stone);margin-top:8px;text-align:center;}
+
+/* link y QR */
+#lnk{position:fixed;inset:0;z-index:1150;background:rgba(5,20,17,.6);display:none;align-items:center;justify-content:center;padding:14px;}
+#lnk.on{display:flex;}
+#lnk .caja{background:#fff;border-radius:14px;max-width:420px;width:100%;padding:18px;text-align:center;}
+#lnk .caja h3{margin:0 0 6px;color:var(--petrol);}
+#lnk #qr{display:flex;justify-content:center;margin:12px 0;}
+#lnk #qr img,#lnk #qr canvas{width:230px;height:230px;image-rendering:pixelated;}
+#lnk .url{font-size:11.5px;color:var(--stone);word-break:break-all;background:var(--warm-light);border-radius:8px;padding:8px;margin-bottom:10px;}
+
+/* evaluación, firma, diálogo, PDF */
 .ov{position:fixed;inset:0;background:rgba(5,20,17,.55);z-index:900;display:none;align-items:center;justify-content:center;padding:14px;}
 .ov.on{display:flex;}
-.vent{background:var(--card);border-radius:14px;width:min(1100px,100%);height:min(94vh,100%);display:flex;flex-direction:column;overflow:hidden;box-shadow:0 18px 60px rgba(0,0,0,.35);}
-.vent.chica{width:min(560px,100%);height:auto;max-height:94vh;}
+.vent{background:#fff;border-radius:14px;width:min(560px,100%);max-height:94vh;display:flex;flex-direction:column;overflow:hidden;box-shadow:0 18px 60px rgba(0,0,0,.35);}
 .vcab{display:flex;align-items:center;gap:10px;padding:12px 16px;border-bottom:1px solid var(--warm);}
 .vcab .tt{font-weight:700;font-size:16px;color:var(--petrol);flex:1;}
 .vcuerpo{flex:1;overflow:auto;padding:14px 16px;}
-.vpie{display:flex;gap:10px;align-items:center;padding:10px 16px;border-top:1px solid var(--warm);background:var(--card);flex-wrap:wrap;}
-.fijo{border:1px solid var(--warm);border-radius:10px;padding:10px 12px;margin-bottom:10px;background:var(--warm-light);}
-.fijo .lin{display:flex;align-items:center;gap:10px;flex-wrap:wrap;}
-.fijo select{max-width:100%;flex:1;min-width:220px;}
-.fijo .nom{font-weight:700;color:var(--petrol);flex:1;}
-.fijo .prop{font-size:12px;color:var(--stone);margin-top:4px;}
-nav.tabs{display:flex;gap:4px;border-bottom:1px solid var(--warm);margin-bottom:12px;position:sticky;top:-14px;background:var(--card);z-index:2;padding-top:4px;}
-nav.tabs button{flex:1;background:none;border:none;border-bottom:3px solid transparent;padding:10px 6px;font-weight:700;font-size:13.5px;color:var(--stone);cursor:pointer;position:relative;}
-nav.tabs button.on{color:var(--sage);border-bottom-color:var(--sage);}
-nav.tabs button .capPunto{display:none;position:absolute;top:6px;right:8px;width:8px;height:8px;border-radius:50%;background:var(--rose);}
-nav.tabs button.capFalta .capPunto{display:block;}
-.tab{display:none;} .tab.on{display:block;}
-.campos{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 16px;}
+.vpie{display:flex;gap:10px;align-items:center;padding:10px 16px;border-top:1px solid var(--warm);}
+.vpie .btn{width:auto;padding:11px 18px;}
+.campo{margin-bottom:12px;}
 .campo label{display:block;font-size:12px;font-weight:700;color:var(--stone);margin-bottom:4px;}
-.campo input[type=text],.campo input[type=date],.campo input[type=time],.campo select,.campo textarea{width:100%;max-width:none;font-size:14px;border:1px solid var(--warm);border-radius:8px;padding:8px 10px;background:#fff;color:#333;font-weight:400;}
-.campo select{font-weight:700;color:var(--sage);}
-.campo textarea{min-height:80px;resize:vertical;}
-.campo .ayuda{font-size:11.5px;color:var(--stone);margin-top:3px;}
-.campo.mal input,.campo.mal select,.campo.mal .chips{outline:2px solid var(--rose);outline-offset:1px;border-radius:8px;}
+.campo .inp{font-size:15px;}
 .campo .msg{display:none;font-size:11.5px;color:var(--rose);margin-top:3px;}
 .campo.mal .msg{display:block;}
-.chips{display:flex;gap:8px;flex-wrap:wrap;}
-.chips button{border:1px solid var(--warm);background:#fff;border-radius:20px;padding:7px 14px;font-weight:700;font-size:13px;color:var(--stone);cursor:pointer;}
-.chips button.on{background:var(--sage);border-color:var(--sage);color:#fff;}
-.navtab{display:flex;justify-content:space-between;margin-top:16px;gap:10px;}
-.temas{width:100%;}
-.temas td.chk{text-align:center;width:90px;}
-.temas input[type=checkbox]{width:22px;height:22px;accent-color:var(--sage);cursor:pointer;}
-.agregar{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px;}
-.agregar input{flex:1;min-width:220px;font-size:14px;border:1px solid var(--warm);border-radius:8px;padding:8px 10px;}
-.asis{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:10px;}
-.ac{border:1px solid var(--warm);border-radius:10px;padding:10px 12px;border-left:4px solid var(--slate);}
-.ac.ok{border-left-color:var(--sage);}
-.ac.mal{border-left-color:var(--rose);}
-.ac .top{display:flex;gap:8px;align-items:flex-start;}
-.ac .nm{font-weight:700;flex:1;}
-.ac .ar{font-size:12px;color:var(--stone);}
-.ac .fila{display:flex;align-items:center;gap:8px;margin-top:8px;flex-wrap:wrap;}
-.ac .fila span.l{font-size:12px;color:var(--stone);}
-.niv{display:inline-flex;gap:4px;}
-.niv button{width:38px;height:34px;border:1px solid var(--warm);background:#fff;border-radius:8px;font-weight:700;cursor:pointer;color:var(--stone);}
-.niv button.on[data-n=S]{background:var(--sage);color:#fff;border-color:var(--sage);}
-.niv button.on[data-n=A]{background:var(--amber);color:#fff;border-color:var(--amber);}
-.niv button.on[data-n=N]{background:var(--rose);color:#fff;border-color:var(--rose);}
-.firmaMini{height:46px;min-width:120px;border:1px dashed var(--warm);border-radius:8px;display:flex;align-items:center;justify-content:center;background:#fff;cursor:pointer;color:var(--stone);font-size:12px;padding:2px 6px;}
-.firmaMini img{max-height:42px;max-width:180px;}
-.leyenda{font-size:12px;color:var(--stone);margin:6px 0 10px;}
-.listo{text-align:center;padding:30px 10px;}
-.listo .ic{font-size:44px;color:var(--sage);}
-.listo h3{color:var(--petrol);margin:6px 0 14px;}
-.listo .lsAcc{justify-content:center;}
-
-/* firma */
+.campo.mal .inp,.campo.mal .chips{outline:2px solid var(--rose);outline-offset:1px;}
+.campo .ayuda{font-size:12px;color:var(--stone);}
 #pad{position:fixed;inset:0;z-index:1200;background:rgba(5,20,17,.75);display:none;align-items:center;justify-content:center;padding:10px;}
 #pad.on{display:flex;}
 #pad .caja{background:#fff;border-radius:14px;width:min(760px,100%);padding:12px;display:flex;flex-direction:column;gap:8px;}
-#pad .quien{font-weight:700;color:var(--petrol);}
+#pad .quien{font-weight:700;color:var(--petrol);font-size:16px;}
 #pad canvas{width:100%;height:min(46vh,300px);border:1.5px dashed #9FB5AF;border-radius:10px;touch-action:none;background:#fff;}
 #pad .pie{display:flex;gap:8px;justify-content:flex-end;flex-wrap:wrap;}
-
-/* diálogo de confirmación */
+#pad .pie .btn{width:auto;padding:11px 18px;margin:0;}
 #dlg{position:fixed;inset:0;z-index:1300;background:rgba(5,20,17,.55);display:none;align-items:center;justify-content:center;padding:14px;}
 #dlg.on{display:flex;}
 #dlg .caja{background:#fff;border-radius:14px;max-width:420px;width:100%;padding:18px;}
 #dlg .t{font-weight:700;font-size:16px;color:var(--petrol);margin-bottom:6px;}
 #dlg .x{font-size:13.5px;color:#333;margin-bottom:10px;}
 #dlg textarea{width:100%;min-height:70px;border:1px solid var(--warm);border-radius:8px;padding:8px;margin-bottom:10px;}
-#dlg .pie{display:flex;gap:8px;justify-content:flex-end;}
-
-/* PDF */
+#dlg .pie{display:flex;gap:8px;justify-content:flex-end;flex-wrap:wrap;}
+#dlg .pie .btn{width:auto;padding:10px 16px;margin:0;}
 #pdfOv{position:fixed;inset:0;z-index:1000;background:#5B6B67;display:none;flex-direction:column;}
 #pdfOv.on{display:flex;}
-#pdfOv .pbar{display:flex;gap:8px;padding:10px;background:var(--petrol);justify-content:flex-end;flex-wrap:wrap;}
-#pdfOv .pbar .btn{background:#fff;}
+#pdfOv .pbar2{display:flex;gap:8px;padding:10px;background:var(--petrol);justify-content:flex-end;flex-wrap:wrap;}
+#pdfOv .pbar2 .peq{background:#fff;padding:9px 14px;font-size:13px;}
 #pdfOv .hojas{flex:1;overflow:auto;padding:14px;}
 .hoja{width:210mm;min-height:297mm;background:#fff;color:#222;margin:0 auto 14px;padding:13mm 14mm 12mm;font-family:Arial,sans-serif;font-size:9.5pt;position:relative;box-shadow:0 4px 18px rgba(0,0,0,.25);}
 .hoja .hcab{display:flex;align-items:center;justify-content:space-between;border-bottom:1.5px solid var(--sage-dark);padding-bottom:5px;margin-bottom:9px;}
@@ -769,9 +786,10 @@ nav.tabs button.capFalta .capPunto{display:block;}
 .hoja .band span{font-size:9.5pt;font-weight:700;color:#CFE3DD;}
 .hoja h4{font-size:10pt;color:var(--petrol);margin:10px 0 5px;text-transform:uppercase;}
 .hoja table{font-size:9pt;width:100%;border-collapse:collapse;}
-.hoja td,.hoja th{border:1px solid var(--warm);padding:4px 6px;vertical-align:middle;}
-.hoja th{background:var(--sage-dark);color:#fff;text-transform:none;letter-spacing:0;font-size:8.5pt;}
+.hoja td,.hoja th{border:1px solid var(--warm);padding:4px 6px;vertical-align:middle;text-align:left;}
+.hoja th{background:var(--sage-dark);color:#fff;font-size:8.5pt;}
 .hoja td.et{background:var(--warm-light);font-weight:700;width:24%;}
+.hoja table.ses td.et{width:15%;}
 .hoja td.c{text-align:center;}
 .hoja .fir{height:34px;display:block;margin:0 auto;max-width:120px;}
 .hoja .firmas{display:flex;gap:30px;margin-top:22px;}
@@ -781,178 +799,107 @@ nav.tabs button.capFalta .capPunto{display:block;}
 .hoja .hpie{position:absolute;left:14mm;right:14mm;bottom:7mm;font-size:7.5pt;color:var(--stone);text-align:right;}
 .hoja .cx{display:inline-block;width:12px;height:12px;border:1.2px solid #333;vertical-align:-2px;text-align:center;line-height:10px;font-size:10px;font-weight:700;margin-right:3px;}
 .hoja .cx.si{color:#0B815E;border-color:#0B815E;}
-.hoja table.ses td.et{width:15%;}
 .hoja .anul{color:var(--rose);font-weight:700;border:2px solid var(--rose);padding:4px 8px;margin-bottom:8px;display:inline-block;}
-
-@media(max-width:900px){.wrap{padding:14px 14px 36px;}.kpis{grid-template-columns:repeat(2,1fr);}}
-@media(max-width:700px){
-  body{font-size:13.5px;}
-  .bar{position:static;flex-wrap:nowrap;overflow-x:auto;padding:8px 10px;gap:8px;}
-  .bar::-webkit-scrollbar{display:none;}
-  .bar>*{flex:none;}
-  .btn,select{min-height:44px;font-size:14px;}
-  .spacer{display:none;}
-  .kpis{grid-template-columns:1fr 1fr;gap:10px;}
-  .kpi .v{font-size:34px;}
-  .kpi .cuerpo{padding:12px 12px 14px;}
-  .ov{padding:0;}
-  .vent,.vent.chica{width:100%;height:100%;max-height:none;border-radius:0;}
-  .campos{grid-template-columns:1fr;}
-  nav.tabs button{font-size:12.5px;padding:10px 2px;}
-  table{min-width:640px;}
-  table.temas{min-width:0;}
-  .temas td.chk{width:62px;}
-  .hoja{transform-origin:top left;}
-  .vpie .btn{flex:1;}
-}
+@media(max-width:520px){.dos{grid-template-columns:1fr;}.modo{font-size:12px;}}
 @media print{
   @page{size:A4 portrait;margin:0;}
   *{-webkit-print-color-adjust:exact!important;print-color-adjust:exact!important;}
   body.imprimiendo>*:not(#pdfOv){display:none!important;}
   body.imprimiendo #pdfOv{position:static;display:block;background:#fff;}
-  body.imprimiendo #pdfOv .pbar{display:none!important;}
+  body.imprimiendo #pdfOv .pbar2{display:none!important;}
   body.imprimiendo #pdfOv .hojas{padding:0;overflow:visible;}
   body.imprimiendo .hoja{box-shadow:none;margin:0;page-break-after:always;transform:none!important;}
-  body:not(.imprimiendo) .bar,body:not(.imprimiendo) .ov{display:none!important;}
 }
 </style>
 </head>
 <body>
-<div class="wrap">
-  <div class="bar" id="bar" data-ls-fijo>
-    <select id="fArea" aria-label="Área"></select>
-    <select id="fPan" aria-label="Pantalla"></select>
-    <select id="fPer" aria-label="Persona"></select>
-    <label class="f">Desde <input type="date" id="fDes"></label>
-    <label class="f">Hasta <input type="date" id="fHas"></label>
-    <button type="button" class="btn" id="btnLim" disabled>Limpiar</button>
-    <span class="spacer"></span>
-    <div class="lsAcc">
-      <button type="button" class="btn" id="btnQuien" style="display:none">Identificarme</button>
-      <button type="button" class="btn" id="btnEva">Evaluar</button>
-      <button type="button" class="btn pri" id="btnReg">+ Registrar</button>
-    </div>
-  </div>
-  <div class="err" id="err"></div>
-  <div class="aviso" id="avisoPermiso"></div>
+<div class="wrap" id="app">
+  <div class="msg err" id="err"></div>
+  <div class="msg warn" id="avisoPermiso"></div>
 
-  <div class="kpis">
-    <div class="kpi hero"><span class="banda"></span><div class="cuerpo">
-      <div class="l">Ya la usan solos</div><div class="v" id="kSola">—</div>
-      <div class="s" id="kSolaS">Según la última revisión de cada persona</div>
-      <div class="avance"><i id="kBar"></i></div></div></div>
-    <div class="kpi"><span class="banda"></span><div class="cuerpo">
-      <div class="l">Capacitaciones</div><div class="v" id="kSes">—</div><div class="s" id="kSesS"></div></div></div>
-    <div class="kpi neutro"><span class="banda"></span><div class="cuerpo">
-      <div class="l">Personas capacitadas</div><div class="v" id="kPer">—</div><div class="s" id="kPerS"></div></div></div>
-    <div class="kpi pend"><span class="banda"></span><div class="cuerpo">
-      <div class="l">Pantallas sin capacitar</div><div class="v" id="kPan">—</div><div class="s" id="kPanS"></div></div></div>
+  <!-- PASO 1: DATOS -->
+  <div id="paso1">
+    <div class="card" data-ls-fijo>
+      <h2>Datos de la capacitación</h2>
+      <div class="f" id="fArea"><label class="lab" for="area">Área</label><select class="inp" id="area"></select><div class="msgc">Elige el área.</div></div>
+      <div class="f" id="fPan"><label class="lab" for="pan">Pantalla</label><select class="inp" id="pan"><option value="">Primero elige el área</option></select><div class="msgc">Elige la pantalla.</div></div>
+      <div class="dos">
+        <div class="f" id="fFec"><label class="lab" for="fec">Fecha</label><input class="inp" type="date" id="fec"><div class="msgc">Falta la fecha.</div></div>
+        <div class="f"><label class="lab" for="hi">Hora de inicio</label><input class="inp" type="time" id="hi"></div>
+      </div>
+      <div class="f" id="fCap"><label class="lab" for="cap">Capacitador(a)</label><select class="inp" id="cap"></select><div class="msgc">Elige quién capacita.</div></div>
+      <div class="f"><label class="lab" for="lug">Lugar</label><input class="inp" type="text" id="lug" maxlength="120"></div>
+      <div class="f" id="fTip"><label class="lab">Tipo</label><div class="chips" id="tip"><button type="button" data-v="INDUCCION">Inducción</button><button type="button" data-v="CAMBIO">Cambio en la pantalla</button><button type="button" data-v="REFUERZO">Refuerzo</button></div><div class="msgc">Elige el tipo.</div></div>
+      <div class="f"><label class="lab">Equipo</label><div class="chips" id="equ"><button type="button" data-v="PC">PC</button><button type="button" data-v="CELULAR">Celular</button><button type="button" data-v="TABLET">Tablet</button></div></div>
+      <button class="btn" id="btnIniciar">Iniciar capacitación</button>
+    </div>
+    <div class="card hide" id="cAbiertas"><h2>Capacitaciones abiertas</h2><div id="abiertas"></div></div>
+    <button class="btn sec" id="btnQuien" style="display:none">Identificarme</button>
+    <button class="btn sec" id="btnRegs">Capacitaciones registradas</button>
+    <button class="btn sec" id="btnEva">Evaluar a una persona</button>
+    <div class="card hide" id="cRegs" style="margin-top:14px"><h2>Capacitaciones registradas</h2><div id="regs"></div><div class="lsTope500" id="topeRegs"></div></div>
   </div>
 
-  <div class="grid">
-    <div class="panel col6"><span class="tira volumen"></span>
-      <div class="pt">Personas</div>
-      <div class="ph">Una fila por persona y pantalla, con su evolución (de la primera a la última revisión).</div>
-      <div class="tscroll"><table><thead><tr><th>Persona</th><th>Pantalla</th><th>Evolución</th><th>Última</th><th></th></tr></thead><tbody id="tPer"></tbody></table></div>
-      <div class="lsTope500" id="topePer"></div>
+  <!-- PASO 2: CHECK LIST -->
+  <div id="paso2" class="hide">
+    <div class="card" style="padding:12px 16px">
+      <div class="resu"><b id="rPan"></b><div id="rDat"></div>
+        <div class="lin"><button type="button" class="peq" id="rVid" style="display:none">▶ Video</button></div></div>
     </div>
-    <div class="panel col6"><span class="tira volumen"></span>
-      <div class="pt">Capacitaciones registradas</div>
-      <div class="ph">La más reciente arriba. «Ver PDF» abre el registro con sus firmas.</div>
-      <div class="tscroll"><table><thead><tr><th>Fecha</th><th>Pantalla</th><th>Tipo</th><th>Capacitador(a)</th><th class="n">Asist.</th><th></th></tr></thead><tbody id="tSes"></tbody></table></div>
-      <div class="lsTope500" id="topeSes"></div>
-    </div>
-    <div class="panel col12"><span class="tira"></span>
-      <div class="pt">Avance por pantalla</div>
-      <div class="ph">Capacitaciones y personas de cada pantalla; S/A/N es el nivel de la última revisión de cada persona (S = la usa sola, A = con apoyo, N = todavía no).</div>
-      <div class="tscroll"><table><thead><tr><th>Pantalla</th><th class="n">Capacitaciones</th><th class="n">Personas</th><th class="n">S</th><th class="n">A</th><th class="n">N</th><th>% la usa sola</th><th>Última</th><th></th></tr></thead><tbody id="tPan"></tbody></table></div>
-    </div>
+    <div id="secciones"></div>
+    <button class="btn sec" id="btnSalir">Volver al inicio (queda abierta)</button>
+    <button class="btn sec rojo" id="btnDescartar">Anular esta capacitación</button>
+  </div>
+
+  <!-- PASO 3: ENVIADA -->
+  <div id="paso3" class="hide">
+    <div class="card done"><div class="big">✓</div><h2>Capacitación enviada</h2><p id="doneTxt"></p>
+      <button class="btn" id="donePdf">Ver PDF</button><button class="btn sec" id="doneNueva">Nueva capacitación</button></div>
   </div>
 </div>
 
-<!-- Registrar -->
-<div class="ov" id="ovReg"><div class="vent" role="dialog" aria-label="Registrar capacitación">
-  <div class="vcab"><span class="tt">Registrar capacitación</span><button type="button" class="btn" id="regX">✕ Cerrar</button></div>
-  <div class="vcuerpo" id="regCuerpo">
-    <div id="regForm">
-      <div class="fijo" id="fijo">
-        <div class="campo" id="cPan"><label for="rPan">Pantalla</label>
-          <div class="lin" id="panElegir"><select id="rPan"></select></div>
-          <div class="lin" id="panElegida" style="display:none"><span class="nom" id="panNom"></span><button type="button" class="btn peq" id="panVid" style="display:none">▶ Video</button><button type="button" class="btn peq" id="panCambiar">Cambiar</button></div>
-          <div class="msg">Elige la pantalla.</div>
-          <div class="prop" id="panProp"></div>
-        </div>
-      </div>
-      <nav class="tabs" id="tabs">
-        <button type="button" data-t="0" class="on">Sesión<i class="capPunto"></i></button>
-        <button type="button" data-t="1">Temas<i class="capPunto"></i></button>
-        <button type="button" data-t="2">Asistentes<i class="capPunto"></i></button>
-        <button type="button" data-t="3">Cierre<i class="capPunto"></i></button>
-      </nav>
-      <div class="tab on" data-t="0">
-        <div class="campos">
-          <div class="campo" id="cFec"><label for="rFec">Fecha</label><input type="date" id="rFec"><div class="msg">Falta la fecha.</div></div>
-          <div class="campo"><label>Hora</label><div style="display:flex;gap:8px;align-items:center"><input type="time" id="rHi" aria-label="Hora de inicio"> a <input type="time" id="rHf" aria-label="Hora de fin"></div></div>
-          <div class="campo" id="cCap"><label for="rCap">Capacitador(a)</label><select id="rCap"></select><div class="msg">Elige quién capacita.</div></div>
-          <div class="campo"><label for="rLug">Lugar</label><input type="text" id="rLug" maxlength="120"></div>
-          <div class="campo" id="cTip"><label>Tipo</label><div class="chips" id="rTip"><button type="button" data-v="INDUCCION">Inducción</button><button type="button" data-v="CAMBIO">Cambio en la pantalla</button><button type="button" data-v="REFUERZO">Refuerzo</button></div><div class="msg">Elige el tipo.</div></div>
-          <div class="campo"><label>Equipo</label><div class="chips multi" id="rEqu"><button type="button" data-v="PC">PC</button><button type="button" data-v="CELULAR">Celular</button><button type="button" data-v="TABLET">Tablet</button></div></div>
-        </div>
-        <div class="navtab"><span></span><button type="button" class="btn" data-ir="1">Siguiente ›</button></div>
-      </div>
-      <div class="tab" data-t="1">
-        <div class="lsAcc" style="margin-bottom:8px"><button type="button" class="btn peq" id="temTodos">Marcar todos como explicados</button></div>
-        <table class="temas"><thead><tr><th>Tema</th><th class="chk" style="text-align:center">Explicado</th><th class="chk" style="text-align:center">Lo practicó</th></tr></thead><tbody id="rTemas"></tbody></table>
-        <div class="campo" style="margin-top:12px"><label for="rOtros">Otros temas vistos</label><textarea id="rOtros" maxlength="1000"></textarea></div>
-        <div class="navtab"><button type="button" class="btn" data-ir="0">‹ Anterior</button><button type="button" class="btn" data-ir="2">Siguiente ›</button></div>
-      </div>
-      <div class="tab" data-t="2">
-        <div class="agregar"><input type="text" id="rBus" list="dlPer" placeholder="Escribe el nombre y elígelo de la lista…" autocomplete="off"><datalist id="dlPer"></datalist><button type="button" class="btn" id="rAgr">Agregar</button></div>
-        <div class="leyenda">Cada asistente: ¿puede usarla sola(o)? <b>S</b> = sí · <b>A</b> = con apoyo · <b>N</b> = todavía no. Luego firma con el dedo.</div>
-        <div class="campo" id="cAsi"><div class="msg" id="asiMsg">Agrega al menos un asistente.</div></div>
-        <div class="asis" id="rAsis"></div>
-        <div class="navtab"><button type="button" class="btn" data-ir="1">‹ Anterior</button><button type="button" class="btn" data-ir="3">Siguiente ›</button></div>
-      </div>
-      <div class="tab" data-t="3">
-        <div class="campos">
-          <div class="campo" style="grid-column:1/-1"><label for="rObs">Dudas, observaciones y compromisos</label><textarea id="rObs" maxlength="2000"></textarea></div>
-          <div class="campo" id="cFirCap"><label>Firma del capacitador(a)</label><div class="firmaMini" id="rFirCap" role="button" tabindex="0">Tocar para firmar</div><div class="msg">Falta la firma del capacitador(a).</div></div>
-          <div class="campo"><label for="rJefe">Jefe(a) del área</label><select id="rJefe"></select>
-            <div class="firmaMini" id="rFirJefe" role="button" tabindex="0" style="margin-top:8px">Tocar para firmar</div><div class="ayuda">Opcional.</div></div>
-        </div>
-        <div class="navtab"><button type="button" class="btn" data-ir="2">‹ Anterior</button><span></span></div>
-      </div>
-    </div>
-    <div class="listo" id="regListo" style="display:none"><div class="ic">✓</div><h3>Capacitación guardada</h3>
-      <div class="lsAcc"><button type="button" class="btn" id="lisPdf">Ver PDF</button><button type="button" class="btn" id="lisOtra">Registrar otra</button><button type="button" class="btn pri" id="lisCerrar">Cerrar</button></div></div>
-  </div>
-  <div class="vpie" id="regPie"><span id="regEst" style="font-size:12px;color:var(--stone);flex:1"></span><button type="button" class="btn pri" id="regGuardar">Guardar</button></div>
+<div class="foot hide" id="foot"><div class="in">
+  <div class="prog"><div class="pt"><span id="pTxt">—</span><b id="pPct">—</b></div><div class="pbar"><i id="pBar"></i></div></div>
+  <button class="btn" id="btnEnviar" disabled>Enviar</button>
 </div></div>
 
-<!-- Evaluar -->
-<div class="ov" id="ovEva"><div class="vent chica" role="dialog" aria-label="Evaluación posterior">
-  <div class="vcab"><span class="tt">Evaluación posterior</span><button type="button" class="btn" id="evaX">✕ Cerrar</button></div>
-  <div class="vcuerpo">
-    <div class="campos" style="grid-template-columns:1fr">
-      <div class="campo" id="ceP"><label for="eP">Persona</label><select id="eP"></select><div class="msg">Elige la persona.</div></div>
-      <div class="campo" id="ceT"><label for="eT">Pantalla</label><select id="eT"></select><div class="msg">Elige la pantalla.</div></div>
-      <div class="campo"><label for="eF">Fecha</label><input type="date" id="eF"></div>
-      <div class="campo" id="ceN"><label>¿Ya la usa sola(o)?</label><div class="chips" id="eN"><button type="button" data-v="S">S · Sí</button><button type="button" data-v="A">A · Con apoyo</button><button type="button" data-v="N">N · Todavía no</button></div><div class="msg">Elige S, A o N.</div></div>
-      <div class="campo"><label for="eC">Comentario</label><textarea id="eC" maxlength="500"></textarea></div>
-      <div class="campo"><label>Historial</label><div id="eHis" class="ayuda">—</div></div>
+<!-- asistencia -->
+<div id="asi" role="dialog" aria-label="Asistencia"><div class="acab"><div class="tt"><b id="aPan"></b><small id="aDat"></small></div><button type="button" class="peq" id="aSalir">Salir</button></div>
+  <div class="acuerpo">
+    <div id="aBuscar">
+      <label class="lab" for="aQ">Busca tu nombre y tócalo</label>
+      <input class="inp busca" id="aQ" type="search" placeholder="Escribe tu nombre o apellido…" autocomplete="off">
+      <div class="lista" id="aLista"></div>
+      <div class="cuenta" id="aCuenta"></div>
     </div>
+    <div id="aGracias" class="gracias hide"><div class="big">✓</div><h2 id="aGrT"></h2><p id="aGrX"></p><button class="btn sec" id="aOtro" style="max-width:320px;margin:18px auto 0">Siguiente persona</button></div>
+    <div id="aCerrada" class="gracias hide"><div class="big" style="color:var(--stone)">🔒</div><h2>Esta capacitación ya está cerrada</h2><p>Ya no recibe firmas. Si te faltó firmar, avísale a quien capacitó.</p></div>
+  </div>
+</div>
+
+<div id="lnk"><div class="caja" role="dialog" aria-label="Link de asistencia"><h3>Link de asistencia</h3><div class="resu">Cada asistente lo abre en su celular, busca su nombre y firma.</div>
+  <div id="qr"></div><div class="url" id="lnkUrl"></div>
+  <button class="btn" id="lnkComp">Compartir link</button><button class="btn sec" id="lnkCopiar">Copiar link</button><button class="btn sec" id="lnkX">Cerrar</button></div></div>
+
+<div class="ov" id="ovEva"><div class="vent" role="dialog" aria-label="Evaluación posterior">
+  <div class="vcab"><span class="tt">Evaluación posterior</span><button type="button" class="peq" id="evaX">✕ Cerrar</button></div>
+  <div class="vcuerpo">
+    <div class="campo" id="ceP"><label for="eP">Persona</label><select class="inp" id="eP"></select><div class="msg">Elige la persona.</div></div>
+    <div class="campo" id="ceT"><label for="eT">Pantalla</label><select class="inp" id="eT"></select><div class="msg">Elige la pantalla.</div></div>
+    <div class="campo"><label for="eF">Fecha</label><input class="inp" type="date" id="eF"></div>
+    <div class="campo" id="ceN"><label>¿Ya la usa sola(o)?</label><div class="chips" id="eN"><button type="button" data-v="S">S · Sí</button><button type="button" data-v="A">A · Con apoyo</button><button type="button" data-v="N">N · Todavía no</button></div><div class="msg">Elige S, A o N.</div></div>
+    <div class="campo"><label for="eC">Comentario</label><textarea class="inp" id="eC" maxlength="500"></textarea></div>
+    <div class="campo"><label>Historial</label><div id="eHis" class="ayuda">—</div></div>
   </div>
   <div class="vpie"><span id="evaEst" style="font-size:12px;color:var(--stone);flex:1"></span><button type="button" class="btn pri" id="evaGuardar">Guardar evaluación</button></div>
 </div></div>
 
 <div id="pad"><div class="caja"><div class="quien" id="padQuien">Firma</div><canvas id="padCv"></canvas>
-  <div class="pie"><button type="button" class="btn" id="padBor">Borrar</button><button type="button" class="btn" id="padNo">Cancelar</button><button type="button" class="btn pri" id="padOk">Listo</button></div></div></div>
+  <div class="pie"><button type="button" class="btn sec" id="padBor">Borrar</button><button type="button" class="btn sec" id="padNo">Cancelar</button><button type="button" class="btn" id="padOk">Listo</button></div></div></div>
 
-<div id="dlg"><div class="caja"><div class="t" id="dlgT"></div><div class="x" id="dlgX"></div><textarea id="dlgM" style="display:none" placeholder="Motivo"></textarea>
-  <div class="pie"><button type="button" class="btn" id="dlgNo">Cancelar</button><button type="button" class="btn pri" id="dlgSi">Sí</button></div></div></div>
+<div id="dlg"><div class="caja"><div class="t" id="dlgT"></div><div class="x" id="dlgX"></div><textarea id="dlgM" style="display:none" placeholder="Motivo"></textarea><div class="pie"></div></div></div>
 
-<div id="pdfOv"><div class="pbar"><button type="button" class="btn" id="pdfComp">Compartir PDF</button><button type="button" class="btn" id="pdfImp">Imprimir</button><button type="button" class="btn" id="pdfX">✕ Cerrar</button></div><div class="hojas" id="pdfHojas"></div></div>
-
+<div id="pdfOv" role="dialog" aria-label="PDF"><div class="pbar2"><button type="button" class="peq" id="pdfComp">Compartir PDF</button><button type="button" class="peq" id="pdfImp">Imprimir</button><button type="button" class="peq" id="pdfX">✕ Cerrar</button></div><div class="hojas" id="pdfHojas"></div></div>
 <script>
 'use strict';
 const URL_SB='https://xxfufpddgoyhbotjmaiy.supabase.co', KEY='sb_publishable_1g-n6UT70EUlNAo8Lyc04w_jKR4LpXZ';
@@ -962,159 +909,306 @@ const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;'
 const TIPOS={INDUCCION:'Inducción',CAMBIO:'Cambio en la pantalla',REFUERZO:'Refuerzo'};
 const NIVTXT={S:'Sí',A:'Con apoyo',N:'Todavía no'};
 const fmt=d=>{if(!d)return '';const p=String(d).slice(0,10).split('-');return p[2]+'/'+p[1]+'/'+p[0];};
+const hora=d=>{try{return new Date(d).toLocaleTimeString('es-PE',{hour:'2-digit',minute:'2-digit'});}catch(e){return '';}};
 const hoyISO=()=>{const d=new Date();d.setMinutes(d.getMinutes()-d.getTimezoneOffset());return d.toISOString().slice(0,10);};
+const norm=s=>String(s||'').normalize('NFD').replace(/[̀-ͯ]/g,'').toUpperCase().trim();
 let CAT={pantallas:[],temas:[],videos:[],personas:[]}, SES=[], EVA=[], PUEDE=false;
 const PAN={}, PER={}, TEMAS_DE={}, VIDS_DE={};
-
-/* ---------- quién es ---------- */
-const NOMBRE_PORTAL=(()=>{try{return new URLSearchParams(location.search).get('usuario')||'';}catch(e){return '';}})();
+const Q=new URLSearchParams(location.search);
+const TOKEN_LINK=Q.get('a')||'';
+const NOMBRE_PORTAL=Q.get('usuario')||'';
 function usuario(){
   if(NOMBRE_PORTAL) return NOMBRE_PORTAL.toUpperCase();
   try{const a=window.LIVES_SESION&&window.LIVES_SESION.actual();if(a&&a.usuario)return String(a.usuario).toUpperCase();}catch(e){}
   try{return (localStorage.getItem('lives_cap_usuario')||'').toUpperCase();}catch(e){return '';}
 }
-
-/* ---------- base ---------- */
 function api(p){
   return fetch(URL_SB+'/rest/v1/rpc/cap_api',{method:'POST',headers:{apikey:KEY,Authorization:'Bearer '+KEY,'Content-Type':'application/json'},body:JSON.stringify({p})})
     .then(r=>r.ok?r.json():r.text().then(t=>{throw new Error(t||('Error '+r.status));}));
 }
-function error(m){const e=$('err');e.style.display=m?'block':'none';e.innerHTML=m?esc(m)+' <button type="button" class="btn peq" onclick="location.reload()">Reintentar</button>':'';}
-function toast(t){let d=document.createElement('div');d.textContent=t;d.style.cssText='position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:#0E3B36;color:#fff;padding:10px 18px;border-radius:10px;z-index:1400;font-weight:700;box-shadow:0 6px 20px rgba(0,0,0,.25)';document.body.appendChild(d);setTimeout(()=>d.remove(),2600);}
-
-function cargarCatalogos(){
-  return api({accion:'catalogos'}).then(j=>{
-    CAT=j;
-    CAT.pantallas.forEach(p=>PAN[p.codigo]=p);
-    CAT.personas.forEach(p=>PER[p.codigo]=p);
-    CAT.temas.forEach(t=>(TEMAS_DE[t.pantalla]=TEMAS_DE[t.pantalla]||[]).push(t));
-    CAT.videos.forEach(v=>(VIDS_DE[v.pantalla]=VIDS_DE[v.pantalla]||[]).push(v));
-    armarListas();
-  });
-}
-function cargarDatos(){
-  return api({accion:'listar'}).then(j=>{SES=j.sesiones||[];EVA=j.evaluaciones||[];pintar();});
-}
-function revisarPermiso(){
-  const u=usuario();
-  const q=$('btnQuien');
-  if(!NOMBRE_PORTAL){q.style.display='';q.textContent=u?'Cambiar de persona':'Identificarme';q.title=u?('Registrando como '+((PER[u]||{}).nombre||u)):'Elige quién eres para poder registrar';}
-  if(!u){PUEDE=false;aplicarPermiso();return Promise.resolve();}
-  return api({accion:'puede',usuario:u}).then(j=>{PUEDE=!!j.puede;aplicarPermiso();}).catch(()=>{PUEDE=false;aplicarPermiso();});
-}
-function aplicarPermiso(){
-  ['btnReg','btnEva'].forEach(id=>{const b=$(id);b.classList.toggle('gris',!PUEDE);b.title=PUEDE?'':'Solo para quien registra';});
-  const av=$('avisoPermiso');
-  if(!PUEDE && !usuario() && !NOMBRE_PORTAL){av.style.display='block';av.textContent='Para registrar, toca «Identificarme» y elige tu nombre.';}
-  else if(!PUEDE && usuario()){av.style.display='block';av.textContent='Tu usuario solo puede ver las capacitaciones.';}
-  else av.style.display='none';
-  pintar();
-}
-
-/* ---------- listas ---------- */
-function opcionesPantalla(sel,todas){
-  const areas={};CAT.pantallas.forEach(p=>(areas[p.area]=areas[p.area]||[]).push(p));
-  sel.innerHTML=(todas?'<option value="">'+todas+'</option>':'<option value="">Elige…</option>')+
-    Object.keys(areas).map(a=>'<optgroup label="'+esc(a)+'">'+areas[a].map(p=>'<option value="'+p.codigo+'">'+esc(p.nombre)+'</option>').join('')+'</optgroup>').join('');
-}
+function error(m){const e=$('err');e.classList.toggle('show',!!m);e.innerHTML=m?esc(m)+' <button type="button" class="peq" onclick="location.reload()">Reintentar</button>':'';}
+function toast(t){const d=document.createElement('div');d.textContent=t;d.style.cssText='position:fixed;left:50%;bottom:90px;transform:translateX(-50%);background:#0E3B36;color:#fff;padding:10px 18px;border-radius:10px;z-index:1400;font-weight:700;box-shadow:0 6px 20px rgba(0,0,0,.25);max-width:90vw;text-align:center';document.body.appendChild(d);setTimeout(()=>d.remove(),2600);}
 function opcionesPersona(sel,primero){
   sel.innerHTML='<option value="">'+(primero||'Elige…')+'</option>'+CAT.personas.map(p=>'<option value="'+p.codigo+'">'+esc(p.nombre)+(p.area?' · '+esc(p.area):'')+'</option>').join('');
 }
-function armarListas(){
-  const areas=[...new Set(CAT.pantallas.map(p=>p.area))];
-  $('fArea').innerHTML='<option value="">Todas las áreas</option>'+areas.map(a=>'<option>'+esc(a)+'</option>').join('');
-  opcionesPantalla($('fPan'),'Todas las pantallas');
-  opcionesPersona($('fPer'),'Todas las personas');
-  opcionesPantalla($('rPan'));opcionesPantalla($('eT'));
-  opcionesPersona($('rCap'));opcionesPersona($('rJefe'),'(Opcional)');opcionesPersona($('eP'));
-  $('dlPer').innerHTML=CAT.personas.map(p=>'<option value="'+esc(p.nombre)+'">'+esc(p.area||'')+'</option>').join('');
+function opcionesPantalla(sel){
+  const areas={};CAT.pantallas.forEach(p=>(areas[p.area]=areas[p.area]||[]).push(p));
+  sel.innerHTML='<option value="">Elige…</option>'+Object.keys(areas).map(a=>'<optgroup label="'+esc(a)+'">'+areas[a].map(p=>'<option value="'+p.codigo+'">'+esc(p.nombre)+'</option>').join('')+'</optgroup>').join('');
 }
-
-/* ---------- filtros y cálculo ---------- */
-function filtros(){return {area:$('fArea').value,pan:$('fPan').value,per:$('fPer').value,des:$('fDes').value,has:$('fHas').value};}
-function hayFiltro(){const f=filtros();return !!(f.area||f.pan||f.per||f.des||f.has);}
-function pasaPan(cod,f){const p=PAN[cod];if(!p)return false;if(f.area&&p.area!==f.area)return false;if(f.pan&&cod!==f.pan)return false;return true;}
-function pasaFecha(d,f){d=String(d).slice(0,10);if(f.des&&d<f.des)return false;if(f.has&&d>f.has)return false;return true;}
-function eventos(f){
-  /* cada revisión de una persona en una pantalla: la de la capacitación (su nivel) y las evaluaciones posteriores */
-  const ev=[];
-  SES.filter(s=>s.estado==='ACTIVA'&&pasaPan(s.pantalla,f)&&pasaFecha(s.fecha,f)).forEach(s=>s.personas.forEach(x=>{
-    if(f.per&&x.codigo!==f.per)return;
-    ev.push({per:x.codigo,nom:x.nombre,area:x.area,pan:s.pantalla,fecha:s.fecha,orden:s.codigo,nivel:x.nivel||'',origen:'Capacitación'});
-  }));
-  EVA.filter(e=>pasaPan(e.pantalla,f)&&pasaFecha(e.fecha,f)&&(!f.per||e.persona===f.per)).forEach(e=>{
-    ev.push({per:e.persona,nom:e.persona_nombre,area:(PER[e.persona]||{}).area||'',pan:e.pantalla,fecha:e.fecha,orden:'Z'+(e.registrado_en||e.codigo),nivel:e.nivel,origen:'Evaluación',comentario:e.comentario});
+function cargarCatalogos(){
+  return api({accion:'catalogos'}).then(j=>{
+    CAT=j;CAT.pantallas.forEach(p=>PAN[p.codigo]=p);CAT.personas.forEach(p=>PER[p.codigo]=p);
+    CAT.temas.forEach(t=>(TEMAS_DE[t.pantalla]=TEMAS_DE[t.pantalla]||[]).push(t));
+    CAT.videos.forEach(v=>(VIDS_DE[v.pantalla]=VIDS_DE[v.pantalla]||[]).push(v));
   });
+}
+function cargarDatos(){return api({accion:'listar'}).then(j=>{SES=j.sesiones||[];EVA=j.evaluaciones||[];pintarAbiertas();pintarRegs();});}
+
+/* revisiones de cada persona en cada pantalla (capacitación cerrada + evaluaciones); las usa «Evaluar» y el Excel */
+function eventos(){
+  const ev=[];
+  SES.filter(s=>s.estado==='ACTIVA').forEach(s=>s.personas.forEach(x=>ev.push({per:x.codigo,nom:x.nombre,area:x.area,pan:s.pantalla,fecha:s.fecha,orden:s.codigo,nivel:x.nivel||'',origen:'Capacitación'})));
+  EVA.forEach(e=>ev.push({per:e.persona,nom:e.persona_nombre,area:(PER[e.persona]||{}).area||'',pan:e.pantalla,fecha:e.fecha,orden:'Z'+(e.registrado_en||e.codigo),nivel:e.nivel,origen:'Evaluación',comentario:e.comentario}));
   ev.sort((a,b)=>String(a.fecha).localeCompare(String(b.fecha))||String(a.orden).localeCompare(String(b.orden)));
   return ev;
 }
 function porPersona(ev){
-  const m={};
-  ev.forEach(e=>{const k=e.per+'|'+e.pan;(m[k]=m[k]||{per:e.per,nom:e.nom,area:e.area,pan:e.pan,hist:[]}).hist.push(e);});
-  return Object.values(m).map(r=>{const conN=r.hist.filter(h=>h.nivel);r.ultimo=conN.length?conN[conN.length-1].nivel:'';r.fecha=r.hist[r.hist.length-1].fecha;return r;});
+  const m={};ev.forEach(e=>{const k=e.per+'|'+e.pan;(m[k]=m[k]||{per:e.per,nom:e.nom,area:e.area,pan:e.pan,hist:[]}).hist.push(e);});
+  return Object.values(m).map(r=>{const c=r.hist.filter(h=>h.nivel);r.ultimo=c.length?c[c.length-1].nivel:'';r.fecha=r.hist[r.hist.length-1].fecha;return r;});
 }
-function sesionesFiltradas(f){return SES.filter(s=>pasaPan(s.pantalla,f)&&pasaFecha(s.fecha,f)&&(!f.per||s.personas.some(x=>x.codigo===f.per)));}
 
-function pintar(){
-  if(!CAT.pantallas.length)return;
-  const f=filtros();$('btnLim').disabled=!hayFiltro();
-  const ses=sesionesFiltradas(f), act=ses.filter(s=>s.estado==='ACTIVA');
-  const pp=porPersona(eventos(f));
-  const conNivel=pp.filter(r=>r.ultimo), sola=conNivel.filter(r=>r.ultimo==='S');
-  const pct=conNivel.length?sola.length/conNivel.length:null;
-  $('kSola').textContent=pct==null?'—':Math.round(pct*100)+'%';
-  $('kSolaS').textContent=conNivel.length?(sola.length+' de '+conNivel.length+' ya la usan sin ayuda (cada pantalla cuenta aparte)'):'Aún no hay niveles registrados';
-  $('kBar').style.width=pct==null?'0':(pct*100)+'%';
-  $('kSes').textContent=act.length;
-  const anu=ses.length-act.length;$('kSesS').textContent=anu?(anu+' anulada(s) fuera de la cuenta'):'Registradas en el período';
-  const personas=new Set(pp.map(r=>r.per));$('kPer').textContent=personas.size;
-  $('kPerS').textContent=pp.length===personas.size?'Distintas, sin anuladas':(pp.length+' capacitaciones de pantalla en total');
-  const pans=CAT.pantallas.filter(p=>pasaPan(p.codigo,f));
-  const capac=new Set(act.map(s=>s.pantalla));
-  const sin=pans.filter(p=>!capac.has(p.codigo)).length;
-  $('kPan').textContent=sin;$('kPanS').textContent='de '+pans.length+' pantallas, sin ninguna capacitación';
-
-  /* avance por pantalla */
-  let h='',area='';
-  pans.forEach(p=>{
-    if(p.area!==area){area=p.area;h+='<tr class="area"><td colspan="9">'+esc(area)+'</td></tr>';}
-    const sp=act.filter(s=>s.pantalla===p.codigo), rp=pp.filter(r=>r.pan===p.codigo);
-    const c={S:0,A:0,N:0};rp.forEach(r=>{if(c[r.ultimo]!=null)c[r.ultimo]++;});
-    const tot=c.S+c.A+c.N, pc=tot?c.S/tot:null;
-    const ult=sp.length?sp.map(s=>s.fecha).sort().pop():'';
-    const v=VIDS_DE[p.codigo];
-    h+='<tr><td>'+esc(p.nombre)+'</td><td class="n">'+sp.length+'</td><td class="n">'+rp.length+'</td><td class="n">'+c.S+'</td><td class="n">'+c.A+'</td><td class="n">'+c.N+'</td>'+
-      '<td>'+(pc==null?'<span class="st x">Sin dato</span>':'<div style="display:flex;align-items:center;gap:8px"><div class="prog"><i style="width:'+(pc*100)+'%"></i></div><b>'+Math.round(pc*100)+'%</b></div>')+'</td>'+
-      '<td class="nw">'+fmt(ult)+'</td><td class="nw">'+(v?'<button type="button" class="btn peq" data-vid="'+p.codigo+'">▶ Video</button>':'')+'</td></tr>';
-  });
-  $('tPan').innerHTML=h||'<tr><td colspan="9" class="sinfilas">Sin pantallas con este filtro.</td></tr>';
-
-  /* personas */
-  const lp=pp.slice().sort((a,b)=>String(b.fecha).localeCompare(String(a.fecha))||a.nom.localeCompare(b.nom));
-  const lim=hayFiltro()?lp:lp.slice(0,500);
-  $('tPer').innerHTML=lim.map(r=>'<tr><td><b>'+esc(r.nom)+'</b><div style="font-size:11.5px;color:var(--stone)">'+esc(r.area||'')+'</div></td><td>'+esc((PAN[r.pan]||{}).nombre||'')+'</td>'+
-    '<td class="evo">'+(r.hist.filter(x=>x.nivel).map(x=>'<span class="st '+x.nivel+'" title="'+esc(x.origen+' · '+fmt(x.fecha))+'">'+x.nivel+'</span>').join('›')||'<span class="st x">Sin nivel</span>')+'</td>'+
-    '<td class="nw">'+fmt(r.fecha)+'</td><td class="nw">'+(PUEDE?'<button type="button" class="btn peq" data-eva="'+esc(r.per+'|'+r.pan)+'">Evaluar</button>':'')+'</td></tr>').join('')||'<tr><td colspan="5" class="sinfilas">Aún no hay personas capacitadas con este filtro.</td></tr>';
-  $('topePer').textContent=(!hayFiltro()&&lp.length>500)?'Se muestran los 500 registros más recientes de '+lp.length+'. Usa los filtros para ver los demás.':'';
-
-  /* capacitaciones */
-  const ls=hayFiltro()?ses:ses.slice(0,500);
-  $('tSes').innerHTML=ls.map(s=>'<tr class="'+(s.estado==='ANULADA'?'anulada':'')+'"><td class="nw">'+fmt(s.fecha)+'</td><td>'+esc(s.pantalla_nombre)+'</td><td class="nw">'+esc(TIPOS[s.tipo]||s.tipo)+'</td><td>'+esc(s.capacitador_nombre)+'</td><td class="n">'+s.personas.length+'</td>'+
-    '<td class="nw acc"><button type="button" class="btn peq" data-pdf="'+s.codigo+'">Ver PDF</button>'+(PUEDE&&s.estado==='ACTIVA'?' <button type="button" class="btn peq rojo" data-anu="'+s.codigo+'">Anular</button>':'')+(s.estado==='ANULADA'?' <span class="st N">Anulada</span>':'')+'</td></tr>').join('')||'<tr><td colspan="6" class="sinfilas">Aún no hay capacitaciones registradas con este filtro.</td></tr>';
-  $('topeSes').textContent=(!hayFiltro()&&ses.length>500)?'Se muestran los 500 registros más recientes de '+ses.length+'. Usa los filtros para ver los demás.':'';
+/* ---------- permiso ---------- */
+function revisarPermiso(){
+  const u=usuario(),q=$('btnQuien');
+  if(!NOMBRE_PORTAL){q.style.display='';q.textContent=u?('Cambiar de persona ('+((PER[u]||{}).nombre||u)+')'):'Identificarme';}
+  const fin=()=>{['btnIniciar','btnEva'].forEach(id=>{$(id).classList.toggle('gris',!PUEDE);});
+    const av=$('avisoPermiso');
+    av.textContent=!PUEDE?(u?'Tu usuario solo puede ver las capacitaciones.':'Para registrar, toca «Identificarme» y elige tu nombre.'):'';
+    av.classList.toggle('show',!PUEDE);
+    if(PUEDE&&!$('cap').value&&PER[u])$('cap').value=u;
+    pintarAbiertas();pintarRegs();};
+  if(!u){PUEDE=false;fin();return Promise.resolve();}
+  return api({accion:'puede',usuario:u}).then(j=>{PUEDE=!!j.puede;fin();}).catch(()=>{PUEDE=false;fin();});
 }
-['fArea','fPan','fPer','fDes','fHas'].forEach(id=>$(id).addEventListener('change',()=>{
-  if(id==='fArea'){const a=$('fArea').value;if($('fPan').value&&a&&PAN[$('fPan').value].area!==a)$('fPan').value='';}
-  if(id==='fPan'&&$('fPan').value)$('fArea').value='';
-  pintar();}));
-$('btnLim').onclick=()=>{['fArea','fPan','fPer','fDes','fHas'].forEach(id=>$(id).value='');pintar();};
+
+/* ---------- paso 1 ---------- */
+let TIPO='',EQUIPOS=[];
+function armarPaso1(){
+  const areas=[...new Set(CAT.pantallas.map(p=>p.area))];
+  $('area').innerHTML='<option value="">Elige…</option>'+areas.map(a=>'<option>'+esc(a)+'</option>').join('');
+  opcionesPersona($('cap'));$('fec').value=hoyISO();
+  opcionesPantalla($('eT'));opcionesPersona($('eP'));
+}
+$('area').onchange=()=>{const a=$('area').value;const ps=CAT.pantallas.filter(p=>p.area===a);
+  $('pan').innerHTML=a?('<option value="">Elige…</option>'+ps.map(p=>'<option value="'+p.codigo+'">'+esc(p.nombre)+'</option>').join('')):'<option value="">Primero elige el área</option>';
+  if(ps.length===1)$('pan').value=ps[0].codigo;};
+$('tip').onclick=e=>{const b=e.target.closest('button');if(!b)return;TIPO=b.dataset.v;$('tip').querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b));$('fTip').classList.remove('mal');};
+$('equ').onclick=e=>{const b=e.target.closest('button');if(!b)return;b.classList.toggle('on');EQUIPOS=[...$('equ').querySelectorAll('.on')].map(x=>x.dataset.v);};
+['area','pan','fec','cap'].forEach(id=>$(id).addEventListener('change',()=>$(id).closest('.f').classList.remove('mal')));
+$('btnIniciar').onclick=()=>{
+  if(!PUEDE){toast(usuario()?'Tu usuario solo puede ver':'Primero toca «Identificarme»');return;}
+  const m=(id,mal)=>{$(id).classList.toggle('mal',mal);return mal;};
+  const malos=[m('fArea',!$('area').value),m('fPan',!$('pan').value),m('fFec',!$('fec').value),m('fCap',!$('cap').value),m('fTip',!TIPO)].filter(Boolean);
+  if(malos.length){toast('Completa lo marcado en rojo');return;}
+  const b=$('btnIniciar');b.disabled=true;b.textContent='Abriendo…';
+  api({accion:'abrir',usuario:usuario(),sesion:{pantalla:$('pan').value,fecha:$('fec').value,hora_inicio:$('hi').value,capacitador:$('cap').value,lugar:$('lug').value,tipo:TIPO,equipos:EQUIPOS}})
+    .then(j=>{if(!j.ok){toast(j.error||'No se pudo abrir');return;}
+      abrirChecklist({codigo:j.codigo,token:j.token,pantalla:$('pan').value,fecha:$('fec').value,capacitador:$('cap').value,tipo:TIPO,lugar:$('lug').value});
+      cargarDatos();})
+    .catch(()=>toast('No se pudo abrir. Revisa tu conexión.'))
+    .finally(()=>{b.disabled=false;b.textContent='Iniciar capacitación';});
+};
+function pintarAbiertas(){
+  const ab=SES.filter(s=>s.estado==='ABIERTA'&&s.token);
+  $('cAbiertas').classList.toggle('hide',!ab.length||!PUEDE);
+  $('abiertas').innerHTML=ab.map(s=>'<div class="reg"><div class="tx"><b>'+esc(s.pantalla_nombre)+'</b><small>'+fmt(s.fecha)+' · '+esc(s.capacitador_nombre)+' · '+s.personas.length+' firmaron</small></div><button type="button" class="peq" data-cont="'+s.codigo+'">Continuar</button></div>').join('');
+}
+$('abiertas').onclick=e=>{const b=e.target.closest('[data-cont]');if(!b)return;const s=SES.find(x=>x.codigo===b.dataset.cont);
+  if(s)abrirChecklist({codigo:s.codigo,token:s.token,pantalla:s.pantalla,fecha:s.fecha,capacitador:s.capacitador,tipo:s.tipo,lugar:s.lugar});};
+
+/* ---------- registradas ---------- */
+$('btnRegs').onclick=()=>{$('cRegs').classList.toggle('hide');if(!$('cRegs').classList.contains('hide'))$('cRegs').scrollIntoView({behavior:'smooth'});};
+function pintarRegs(){
+  const l=SES.slice(0,500);
+  $('regs').innerHTML=l.map(s=>{const e=s.estado==='ABIERTA'?'<span class="est ab">Abierta</span>':s.estado==='ANULADA'?'<span class="est an">Anulada</span>':'<span class="est ac">Enviada</span>';
+    return '<div class="reg'+(s.estado==='ANULADA'?' anulada':'')+'"><div class="tx"><b>'+esc(s.pantalla_nombre)+'</b><small>'+fmt(s.fecha)+' · '+esc(TIPOS[s.tipo]||s.tipo)+' · '+esc(s.capacitador_nombre)+' · '+s.personas.length+' asistente(s)</small></div>'+e+
+      (s.estado!=='ABIERTA'?' <button type="button" class="peq" data-pdf="'+s.codigo+'">Ver PDF</button>':'')+(PUEDE&&s.estado==='ACTIVA'?' <button type="button" class="peq rojo" data-anu="'+s.codigo+'">Anular</button>':'')+'</div>';}).join('')||'<div class="vacia">Aún no hay capacitaciones registradas.</div>';
+  $('topeRegs').textContent=SES.length>500?'Se muestran los 500 registros más recientes de '+SES.length+'.':'';
+}
 document.addEventListener('click',e=>{
   const b=e.target.closest('button');if(!b)return;
-  if(b.dataset.vid)verVideo(b.dataset.vid);
-  else if(b.dataset.pdf)verPdf(b.dataset.pdf);
+  if(b.dataset.pdf)verPdf(b.dataset.pdf);
   else if(b.dataset.anu)anular(b.dataset.anu);
-  else if(b.dataset.eva){const [p,t]=b.dataset.eva.split('|');abrirEva(p,t);}
 });
+function anular(cod,despues){
+  const s=SES.find(x=>x.codigo===cod);
+  dialogo('¿Anular esta capacitación?',(s?fmt(s.fecha)+' · '+s.pantalla_nombre+'. ':'')+'Queda como anulada y no cuenta.',true).then(m=>{
+    if(!m)return;
+    api({accion:'anular',usuario:usuario(),codigo:cod,motivo:m}).then(j=>{if(!j.ok){toast(j.error||'No se pudo anular');return;}toast('Capacitación anulada');despues&&despues();cargarDatos();}).catch(()=>toast('No se pudo anular'));
+  });
+}
+
+/* ---------- paso 2: check list ---------- */
+let C=null, ASIS=[], timer=null;
+function claveB(){return 'lives_cap_borrador_'+C.token;}
+function guardarB(){try{localStorage.setItem(claveB(),JSON.stringify({temas:C.temas,niveles:C.niveles,obs:$('cObs')?$('cObs').value:'',otros:$('cOtros')?$('cOtros').value:'',jefe:$('cJefe')?$('cJefe').value:'',hf:$('cHf')?$('cHf').value:'',firmaCap:C.firmaCap,firmaJefe:C.firmaJefe}));}catch(e){}}
+function abrirChecklist(s){
+  C=Object.assign({temas:{},niveles:{},firmaCap:'',firmaJefe:'',cerradas:{}},s);
+  let b={};try{b=JSON.parse(localStorage.getItem(claveB())||'{}');}catch(e){}
+  Object.assign(C,{temas:b.temas||{},niveles:b.niveles||{},firmaCap:b.firmaCap||'',firmaJefe:b.firmaJefe||''});
+  const p=PAN[C.pantalla]||{};
+  $('rPan').textContent=(p.area||'')+' › '+(p.nombre||'');
+  $('rDat').textContent=fmt(C.fecha)+' · '+(TIPOS[C.tipo]||'')+' · Capacitador(a): '+((PER[C.capacitador]||{}).nombre||C.capacitador)+(C.lugar?' · '+C.lugar:'');
+  $('rVid').style.display=VIDS_DE[C.pantalla]?'':'none';
+  ASIS=[];renderSecciones();
+  $('cObs').value=b.obs||'';$('cOtros').value=b.otros||'';$('cJefe').value=b.jefe||'';$('cHf').value=b.hf||'';
+  pintarFirmasCierre();
+  $('paso1').classList.add('hide');$('paso3').classList.add('hide');$('paso2').classList.remove('hide');$('foot').classList.remove('hide');
+  window.scrollTo(0,0);refrescarAsis();
+  clearInterval(timer);timer=setInterval(()=>{if(!document.hidden&&!$('paso2').classList.contains('hide'))refrescarAsis();},15000);
+}
+$('rVid').onclick=()=>verVideo(C.pantalla);
+function sec(id,titulo,cuerpo){return '<div class="sec" id="'+id+'"><div class="sech" data-tog="'+id+'"><div class="st">'+titulo+'</div><div class="sc" id="'+id+'C"></div><div class="ar">▾</div></div><div class="secb">'+cuerpo+'</div></div>';}
+function renderSecciones(){
+  const t=TEMAS_DE[C.pantalla]||[];
+  $('secciones').innerHTML=
+    sec('sA','1. Asistencia',
+      '<nav class="modos"><button type="button" class="modo" id="mLink"><span>🔗</span>Enviar link</button><button type="button" class="modo" id="mYo"><span>✍️</span>Tomar asistencia</button><button type="button" class="modo" id="mPasar"><span>📱</span>Pasar el dispositivo</button></nav>'+
+      '<div id="lAsis"></div>')+
+    sec('sT','2. Temas vistos',
+      '<div class="allok"><button type="button" class="peq" id="tTodos">Marcar toda la sección: Explicado</button></div>'+
+      t.map(x=>'<div class="it"><div class="txt"><b>'+x.orden+'.</b>'+esc(x.texto)+'</div><div class="opts" data-tm="'+x.codigo+'">'+
+        '<button type="button" class="opt v1" data-v="E">Explicado</button><button type="button" class="opt v2" data-v="P">Lo practicó</button><button type="button" class="opt v3" data-v="NO">No se vio</button></div></div>').join('')+
+      '<div class="it"><div class="txt"><b>+</b>Otros temas vistos (opcional)</div><textarea class="inp" id="cOtros" maxlength="1000"></textarea></div>')+
+    sec('sN','3. ¿Puede usarla sola(o)?','<div class="it" style="padding-bottom:6px"><div class="txt"><small>S = sí · A = con apoyo · N = todavía no. Salen aquí las personas a medida que firman.</small></div></div><div id="lNiv"></div>')+
+    sec('sC','4. Cierre',
+      '<div class="it"><label class="lab" for="cObs">Dudas, observaciones y compromisos</label><textarea class="inp" id="cObs" maxlength="2000"></textarea></div>'+
+      '<div class="it"><label class="lab" for="cHf">Hora de fin</label><input class="inp" type="time" id="cHf"></div>'+
+      '<div class="it"><label class="lab">Firma del capacitador(a)</label><div class="firmaMini" id="cFirCap" role="button" tabindex="0">Tocar para firmar</div></div>'+
+      '<div class="it"><label class="lab" for="cJefe">Jefe(a) del área (opcional)</label><select class="inp" id="cJefe"></select><div class="firmaMini" id="cFirJefe" role="button" tabindex="0" style="margin-top:8px">Tocar para firmar</div></div>');
+  opcionesPersona($('cJefe'),'(Opcional)');
+  pintarTemas();
+  $('mLink').onclick=mostrarLink;$('mYo').onclick=()=>abrirAsistencia('yo');$('mPasar').onclick=()=>abrirAsistencia('pasar');
+  $('tTodos').onclick=()=>{t.forEach(x=>{if(!C.temas[x.codigo])C.temas[x.codigo]='E';});pintarTemas();guardarB();};
+  $('cFirCap').onclick=()=>abrirFirma('el capacitador(a)',img=>{C.firmaCap=img;pintarFirmasCierre();guardarB();});
+  $('cFirJefe').onclick=()=>{if(!$('cJefe').value){toast('Primero elige al jefe(a)');return;}abrirFirma((PER[$('cJefe').value]||{}).nombre||'el jefe(a)',img=>{C.firmaJefe=img;pintarFirmasCierre();guardarB();});};
+  ['cObs','cOtros','cJefe','cHf'].forEach(id=>$(id).addEventListener('input',guardarB));
+}
+$('secciones').addEventListener('click',e=>{
+  const tg=e.target.closest('[data-tog]');if(tg){const s=$(tg.dataset.tog);s.classList.toggle('cl');tg.querySelector('.ar').textContent=s.classList.contains('cl')?'▸':'▾';return;}
+  const o=e.target.closest('.opt');if(!o)return;const g=o.parentNode;
+  if(g.dataset.tm){C.temas[g.dataset.tm]=C.temas[g.dataset.tm]===o.dataset.v?'':o.dataset.v;pintarTemas();}
+  else if(g.dataset.np){C.niveles[g.dataset.np]=C.niveles[g.dataset.np]===o.dataset.v?'':o.dataset.v;pintarNiveles();}
+  guardarB();
+});
+$('secciones').addEventListener('click',e=>{const q=e.target.closest('[data-quitar]');if(!q)return;const a=ASIS.find(x=>x.codigo===q.dataset.quitar);
+  dialogo('¿Quitar la firma de '+(a?a.nombre:'')+'?','Sale de la lista de asistentes. Puede volver a firmar.',false,[{t:'Sí, quitar',f:()=>api({accion:'quitar_asistente',usuario:usuario(),token:C.token,persona:q.dataset.quitar}).then(()=>refrescarAsis())}]);});
+function pintarFirmasCierre(){
+  $('cFirCap').innerHTML=C.firmaCap?'<img src="'+C.firmaCap+'" alt="Firma">':'Tocar para firmar';
+  $('cFirJefe').innerHTML=C.firmaJefe?'<img src="'+C.firmaJefe+'" alt="Firma">':'Tocar para firmar';
+  progreso();
+}
+function pintarTemas(){
+  document.querySelectorAll('[data-tm]').forEach(g=>{const v=C.temas[g.dataset.tm]||'';g.querySelectorAll('.opt').forEach(b=>b.classList.toggle('on',b.dataset.v===v));});
+  progreso();
+}
+function refrescarAsis(){
+  if(!C)return Promise.resolve();
+  return api({accion:'asistencia',token:C.token}).then(j=>{
+    if(!j.ok)return;ASIS=j.asistentes||[];C.abierta=j.abierta;
+    if(j.estado!=='ABIERTA'){clearInterval(timer);}
+    $('lAsis').innerHTML=ASIS.length?ASIS.map(a=>'<div class="firmo"><div class="nm">'+esc(a.nombre)+'<small>'+(a.area?esc(a.area)+' · ':'')+'firmó '+hora(a.firmado_en)+'</small></div><span class="ok">✓</span><button type="button" class="peq rojo" data-quitar="'+a.codigo+'">Quitar</button></div>').join(''):'<div class="vacia">Todavía no firmó nadie. Elige arriba cómo tomar la asistencia.</div>';
+    pintarNiveles();
+  }).catch(()=>{});
+}
+function pintarNiveles(){
+  $('lNiv').innerHTML=ASIS.length?ASIS.map(a=>{const v=C.niveles[a.codigo]||'';return '<div class="it"><div class="txt"><b>'+esc(a.nombre)+'</b><small>'+esc(a.area||'')+'</small></div><div class="opts" data-np="'+a.codigo+'">'+
+    ['S','A','N'].map(n=>'<button type="button" class="opt n'+n+(v===n?' on':'')+'" data-v="'+n+'">'+n+' · '+NIVTXT[n]+'</button>').join('')+'</div></div>';}).join(''):'<div class="vacia">Aún no hay asistentes.</div>';
+  progreso();
+}
+function progreso(){
+  if(!C)return;
+  const t=TEMAS_DE[C.pantalla]||[];
+  const tOk=t.filter(x=>C.temas[x.codigo]).length, nOk=ASIS.filter(a=>C.niveles[a.codigo]).length;
+  const tot=t.length+ASIS.length+1+1, ok=tOk+nOk+(C.firmaCap?1:0)+(ASIS.length?1:0);
+  const set=(id,txt,falta)=>{if(!$(id))return;$(id+'C').textContent=txt;$(id).classList.toggle('falta',falta);};
+  set('sA',ASIS.length+' firmaron',!ASIS.length);set('sT',tOk+'/'+t.length,tOk<t.length);set('sN',nOk+'/'+ASIS.length,nOk<ASIS.length||!ASIS.length);set('sC',C.firmaCap?'Firmado':'Falta firma',!C.firmaCap);
+  $('pTxt').textContent=ok+' de '+tot+' marcados';$('pPct').textContent=Math.round(ok/tot*100)+'%';$('pBar').style.width=(ok/tot*100)+'%';
+  const falta=tot-ok;$('btnEnviar').disabled=falta>0;$('btnEnviar').textContent=falta>0?'Faltan '+falta:'Enviar';
+}
+$('btnSalir').onclick=()=>{clearInterval(timer);C=null;$('paso2').classList.add('hide');$('foot').classList.add('hide');$('paso1').classList.remove('hide');window.scrollTo(0,0);cargarDatos();};
+$('btnDescartar').onclick=()=>anular(C.codigo,()=>{try{localStorage.removeItem(claveB());}catch(e){}$('btnSalir').onclick();});
+$('btnEnviar').onclick=()=>{
+  const b=$('btnEnviar');b.disabled=true;b.textContent='Enviando…';
+  const t=TEMAS_DE[C.pantalla]||[];
+  api({accion:'cerrar',usuario:usuario(),token:C.token,
+    temas:t.map(x=>({tema:x.codigo,explicado:C.temas[x.codigo]==='E'||C.temas[x.codigo]==='P',practicado:C.temas[x.codigo]==='P'})),
+    niveles:ASIS.map(a=>({persona:a.codigo,nivel:C.niveles[a.codigo]})),
+    otros_temas:$('cOtros').value,observaciones:$('cObs').value,hora_fin:$('cHf').value,firma_capacitador:C.firmaCap,jefe:$('cJefe').value,firma_jefe:C.firmaJefe})
+  .then(j=>{
+    if(!j.ok){toast(j.error||'No se pudo enviar');refrescarAsis();progreso();return;}
+    clearInterval(timer);try{localStorage.removeItem(claveB());}catch(e){}
+    $('doneTxt').textContent=(PAN[C.pantalla]||{}).nombre+' · '+ASIS.length+' asistente(s). Ya no recibe firmas.';
+    $('donePdf').dataset.cod=j.codigo;
+    $('paso2').classList.add('hide');$('foot').classList.add('hide');$('paso3').classList.remove('hide');window.scrollTo(0,0);C=null;cargarDatos();
+  }).catch(()=>{toast('No se pudo enviar. Revisa tu conexión y vuelve a intentar.');progreso();});
+};
+$('donePdf').onclick=()=>verPdf($('donePdf').dataset.cod);
+$('doneNueva').onclick=()=>{$('paso3').classList.add('hide');$('paso1').classList.remove('hide');$('tip').querySelectorAll('button').forEach(x=>x.classList.remove('on'));TIPO='';window.scrollTo(0,0);};
+
+/* ---------- link y QR ---------- */
+function linkAsis(){return location.origin+location.pathname+'?a='+encodeURIComponent(C.token);}
+function mostrarLink(){
+  const u=linkAsis();$('lnkUrl').textContent=u;$('qr').innerHTML='';$('lnk').classList.add('on');
+  (window.qrcode?Promise.resolve():cargarJs('https://cdnjs.cloudflare.com/ajax/libs/qrcode-generator/1.4.4/qrcode.min.js')).then(()=>{
+    const q=window.qrcode(0,'M');q.addData(u);q.make();$('qr').innerHTML=q.createImgTag(6,8);
+  }).catch(()=>{$('qr').textContent='';});
+}
+$('lnkX').onclick=()=>{$('lnk').classList.remove('on');refrescarAsis();};
+$('lnkCopiar').onclick=()=>{const u=linkAsis();(navigator.clipboard?navigator.clipboard.writeText(u):Promise.reject()).then(()=>toast('Link copiado')).catch(()=>toast('Mantén presionado el link para copiarlo'));};
+$('lnkComp').onclick=()=>{const u=linkAsis(),txt='Asistencia a la capacitación de '+((PAN[C.pantalla]||{}).nombre||'')+': busca tu nombre y firma.';
+  if(navigator.share)navigator.share({title:'Asistencia LIVES',text:txt,url:u}).catch(()=>{});
+  else window.open('https://wa.me/?text='+encodeURIComponent(txt+' '+u),'_blank');};
+
+/* ---------- asistencia: buscar nombre y firmar ---------- */
+let A={token:'',modo:'',area:'',firmados:new Set()};
+function personasOrden(){
+  const ar=norm(A.area);
+  return CAT.personas.slice().sort((x,y)=>{const a=norm(x.area)===ar?0:1,b=norm(y.area)===ar?0:1;return a-b||x.nombre.localeCompare(y.nombre);});
+}
+function pintarLista(){
+  const q=norm($('aQ').value);
+  let l=personasOrden();
+  if(q){const ps=q.split(/\s+/);l=l.filter(p=>{const n=norm(p.nombre);return ps.every(x=>n.includes(x));});}
+  else l=l.filter(p=>norm(p.area)===norm(A.area)).slice(0,40);
+  $('aLista').innerHTML=l.slice(0,60).map(p=>'<button type="button" class="nom'+(A.firmados.has(p.codigo)?' ya':'')+'" data-p="'+p.codigo+'"><b>'+esc(p.nombre)+'</b><small>'+esc(p.area||'')+'</small></button>').join('')||
+    '<div class="vacia">'+(q?'No encontramos ese nombre. Revisa cómo lo escribiste o avísale a quien capacita.':'Escribe tu nombre para buscarlo.')+'</div>';
+  $('aCuenta').textContent=A.firmados.size?(A.firmados.size+' persona(s) ya firmaron'):'';
+}
+$('aQ').addEventListener('input',pintarLista);
+$('aLista').onclick=e=>{
+  const b=e.target.closest('.nom');if(!b||b.classList.contains('ya'))return;
+  const p=PER[b.dataset.p];
+  abrirFirma(p.nombre,img=>{
+    api({accion:'firmar',token:A.token,persona:p.codigo,firma:img}).then(j=>{
+      if(!j.ok){if(/cerrada/.test(j.error||''))mostrarCerrada();else toast(j.error||'No se pudo registrar');return;}
+      A.firmados.add(p.codigo);
+      $('aGrT').textContent=(j.ya?'Ya habías firmado, ':'¡Gracias, ')+p.nombre.split(' ')[0]+(j.ya?'.':'!');
+      $('aGrX').textContent=j.ya?'Tu asistencia ya estaba registrada.':'Tu asistencia quedó registrada.';
+      $('aBuscar').classList.add('hide');$('aGracias').classList.remove('hide');
+      $('aOtro').style.display=A.modo==='link'?'none':'';
+      if(A.modo==='pasar')setTimeout(()=>{if(!$('aGracias').classList.contains('hide'))siguiente();},3500);
+    }).catch(()=>toast('No se pudo registrar. Revisa tu conexión y vuelve a intentar.'));
+  });
+};
+function siguiente(){$('aQ').value='';$('aGracias').classList.add('hide');$('aBuscar').classList.remove('hide');pintarLista();if(A.modo!=='yo')$('aQ').focus();}
+$('aOtro').onclick=siguiente;
+function mostrarCerrada(){$('aBuscar').classList.add('hide');$('aGracias').classList.add('hide');$('aCerrada').classList.remove('hide');}
+function abrirAsistencia(modo){
+  A={token:C.token,modo,area:(PAN[C.pantalla]||{}).area||'',firmados:new Set(ASIS.map(a=>a.codigo))};
+  $('aPan').textContent=(PAN[C.pantalla]||{}).nombre||'';$('aDat').textContent='Asistencia · '+fmt(C.fecha);
+  $('aSalir').textContent=modo==='pasar'?'Salir':'✕ Cerrar';
+  $('aCerrada').classList.add('hide');siguiente();$('asi').classList.add('on');
+  if(modo==='pasar'){try{document.documentElement.requestFullscreen&&document.documentElement.requestFullscreen().catch(()=>{});}catch(e){}}
+}
+$('aSalir').onclick=()=>{
+  const cerrar=()=>{$('asi').classList.remove('on');try{document.fullscreenElement&&document.exitFullscreen();}catch(e){}refrescarAsis();};
+  if(A.modo==='pasar')dialogo('¿Terminar de pasar el dispositivo?','Vuelves a la hoja de la capacitación.',false,[{t:'Sí, terminar',f:cerrar}]);
+  else cerrar();
+};
+
+/* ---------- página del asistente (link) ---------- */
+function paginaAsistente(){
+  $('app').classList.add('hide');$('aSalir').style.display='none';
+  const asi=$('asi');asi.classList.add('on','pagina');
+  api({accion:'asistencia',token:TOKEN_LINK}).then(j=>{
+    if(!j.ok){$('aPan').textContent='Link no válido';$('aBuscar').classList.add('hide');$('aCerrada').classList.remove('hide');$('aCerrada').querySelector('h2').textContent='Este link no es válido';return;}
+    A={token:TOKEN_LINK,modo:'link',area:j.area||'',firmados:new Set((j.asistentes||[]).map(a=>a.codigo))};
+    $('aPan').textContent=j.pantalla_nombre;$('aDat').textContent='Asistencia · '+fmt(j.fecha)+' · '+j.capacitador_nombre;
+    if(!j.abierta){mostrarCerrada();return;}
+    siguiente();
+  }).catch(()=>error('No se pudo cargar. Revisa tu conexión.'));
+}
 
 /* ---------- video ---------- */
 function verVideo(cod){
@@ -1170,114 +1264,6 @@ const PADS={};let padDestino=null;
   }
 })();
 
-/* ---------- registrar ---------- */
-let R=null,sucio=false,guardadoCod=null,huboGuardado=false;
-function nuevoR(){return {pantalla:'',tipo:'',equipos:[],temas:{},asis:[],firmaCap:'',firmaJefe:''};}
-function abrirReg(){
-  if(!PUEDE){toast(usuario()?'Solo para quien registra':'Primero toca «Identificarme»');return;}
-  R=nuevoR();sucio=false;guardadoCod=null;
-  $('rPan').value='';$('rFec').value=hoyISO();$('rHi').value='';$('rHf').value='';$('rCap').value=PER[usuario()]?usuario():'';
-  $('rLug').value='';$('rOtros').value='';$('rObs').value='';$('rJefe').value='';$('rBus').value='';
-  document.querySelectorAll('#rTip button,#rEqu button').forEach(b=>b.classList.remove('on'));
-  $('rFirCap').innerHTML='Tocar para firmar';$('rFirJefe').innerHTML='Tocar para firmar';
-  limpiarMarcas();pintarPan();pintarTemas();pintarAsis();irTab(0);
-  $('regForm').style.display='';$('regListo').style.display='none';$('regPie').style.display='';$('regEst').textContent='';
-  $('ovReg').classList.add('on');
-}
-function cerrarReg(){
-  if(sucio&&!guardadoCod){dialogo('¿Salir sin guardar?','Lo que llenaste se perderá.').then(ok=>{if(ok){sucio=false;cerrarReg();}});return;}
-  $('ovReg').classList.remove('on');if(huboGuardado){huboGuardado=false;cargarDatos();}
-}
-$('btnReg').onclick=abrirReg;$('regX').onclick=cerrarReg;$('lisCerrar').onclick=cerrarReg;
-$('lisOtra').onclick=()=>{huboGuardado=true;abrirReg();};
-$('lisPdf').onclick=()=>verPdf(guardadoCod);
-$('regCuerpo').addEventListener('input',()=>sucio=true);
-function irTab(n){document.querySelectorAll('#tabs button').forEach(b=>b.classList.toggle('on',+b.dataset.t===n));document.querySelectorAll('#regForm .tab').forEach(t=>t.classList.toggle('on',+t.dataset.t===n));$('regCuerpo').scrollTop=0;}
-$('tabs').onclick=e=>{const b=e.target.closest('button');if(b)irTab(+b.dataset.t);};
-document.querySelectorAll('[data-ir]').forEach(b=>b.onclick=()=>irTab(+b.dataset.ir));
-function pintarPan(){
-  const p=PAN[R.pantalla];
-  $('panElegir').style.display=p?'none':'';$('panElegida').style.display=p?'':'none';
-  $('panNom').textContent=p?(p.area+' › '+p.nombre):'';$('panProp').textContent=p?(p.proposito||''):'';
-  $('panVid').style.display=p&&VIDS_DE[p.codigo]?'':'none';
-}
-$('rPan').onchange=()=>{R.pantalla=$('rPan').value;R.temas={};sucio=true;pintarPan();pintarTemas();revisar(true);};
-$('panCambiar').onclick=()=>{R.pantalla='';$('rPan').value='';pintarPan();pintarTemas();};
-$('panVid').onclick=()=>verVideo(R.pantalla);
-function chips(id,multi,cb){$(id).onclick=e=>{const b=e.target.closest('button');if(!b)return;sucio=true;
-  if(multi)b.classList.toggle('on');else $(id).querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b));cb&&cb();revisar(true);};}
-chips('rTip',false,()=>R.tipo=($('rTip').querySelector('.on')||{}).dataset.v||'');
-chips('rEqu',true,()=>R.equipos=[...$('rEqu').querySelectorAll('.on')].map(b=>b.dataset.v));
-function pintarTemas(){
-  const t=TEMAS_DE[R.pantalla]||[];
-  $('rTemas').innerHTML=t.length?t.map(x=>{const v=R.temas[x.codigo]||{};return '<tr><td>'+x.orden+'. '+esc(x.texto)+'</td><td class="chk"><input type="checkbox" data-tm="'+x.codigo+'" data-k="e"'+(v.e?' checked':'')+' aria-label="Explicado"></td><td class="chk"><input type="checkbox" data-tm="'+x.codigo+'" data-k="p"'+(v.p?' checked':'')+' aria-label="Lo practicó"></td></tr>';}).join(''):'<tr><td colspan="3" class="sinfilas">Elige primero la pantalla (arriba).</td></tr>';
-}
-$('rTemas').onchange=e=>{const c=e.target.closest('[data-tm]');if(!c)return;const o=R.temas[c.dataset.tm]=R.temas[c.dataset.tm]||{};o[c.dataset.k]=c.checked;sucio=true;};
-$('temTodos').onclick=()=>{(TEMAS_DE[R.pantalla]||[]).forEach(t=>{(R.temas[t.codigo]=R.temas[t.codigo]||{}).e=true;});pintarTemas();sucio=true;};
-function agregarAsis(){
-  const txt=$('rBus').value.trim().toUpperCase();if(!txt)return;
-  const p=CAT.personas.find(x=>x.nombre.toUpperCase()===txt)||CAT.personas.find(x=>x.codigo===txt);
-  if(!p){toast('Elige un nombre de la lista');return;}
-  if(R.asis.some(a=>a.codigo===p.codigo)){toast('Ya está en la lista');$('rBus').value='';return;}
-  R.asis.push({codigo:p.codigo,nombre:p.nombre,area:p.area,nivel:'',firma:''});$('rBus').value='';sucio=true;pintarAsis();revisar(true);
-}
-$('rAgr').onclick=agregarAsis;
-$('rBus').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();agregarAsis();}});
-$('rBus').addEventListener('change',()=>{const t=$('rBus').value.trim().toUpperCase();if(CAT.personas.some(x=>x.nombre.toUpperCase()===t))agregarAsis();});
-function pintarAsis(){
-  $('rAsis').innerHTML=R.asis.map((a,i)=>{const ok=a.nivel&&a.firma;return '<div class="ac '+(ok?'ok':(R.marcado&&!ok?'mal':''))+'"><div class="top"><div style="flex:1"><div class="nm">'+esc(a.nombre)+'</div><div class="ar">'+esc(a.area||'')+'</div></div><button type="button" class="btn peq rojo" data-qi="'+i+'">Quitar</button></div>'+
-    '<div class="fila"><span class="l">¿Puede usarla sola(o)?</span><span class="niv">'+['S','A','N'].map(n=>'<button type="button" data-ni="'+i+'" data-n="'+n+'" class="'+(a.nivel===n?'on':'')+'" title="'+NIVTXT[n]+'">'+n+'</button>').join('')+'</span></div>'+
-    '<div class="fila"><span class="l">Firma</span><div class="firmaMini" data-fi="'+i+'" role="button" tabindex="0">'+(a.firma?'<img src="'+a.firma+'" alt="Firma">':'Tocar para firmar')+'</div></div></div>';}).join('');
-}
-$('rAsis').onclick=e=>{
-  const q=e.target.closest('[data-qi]'),n=e.target.closest('[data-ni]'),f=e.target.closest('[data-fi]');
-  if(q){R.asis.splice(+q.dataset.qi,1);sucio=true;pintarAsis();revisar(true);}
-  else if(n){R.asis[+n.dataset.ni].nivel=n.dataset.n;sucio=true;pintarAsis();revisar(true);}
-  else if(f){const a=R.asis[+f.dataset.fi];abrirFirma(a.nombre,img=>{a.firma=img;sucio=true;pintarAsis();revisar(true);});}
-};
-$('rFirCap').onclick=()=>abrirFirma(($('rCap').value&&PER[$('rCap').value].nombre)||'el capacitador(a)',img=>{R.firmaCap=img;$('rFirCap').innerHTML='<img src="'+img+'" alt="Firma">';sucio=true;revisar(true);});
-$('rFirJefe').onclick=()=>abrirFirma(($('rJefe').value&&PER[$('rJefe').value].nombre)||'el jefe(a) del área',img=>{R.firmaJefe=img;$('rFirJefe').innerHTML='<img src="'+img+'" alt="Firma">';sucio=true;});
-$('rCap').onchange=()=>revisar(true);
-function limpiarMarcas(){R&&(R.marcado=false);document.querySelectorAll('#regForm .campo.mal').forEach(c=>c.classList.remove('mal'));document.querySelectorAll('#tabs button').forEach(b=>b.classList.remove('capFalta'));}
-function revisar(soloSiMarcado){
-  if(soloSiMarcado&&!R.marcado)return true;
-  const falta=[];  /* [campo, pestaña o -1 si es la parte fija] */
-  const m=(id,mal,t)=>{$(id).classList.toggle('mal',mal);if(mal)falta.push(t);};
-  m('cPan',!R.pantalla,-1);m('cFec',!$('rFec').value,0);m('cCap',!$('rCap').value,0);m('cTip',!R.tipo,0);
-  const asiMal=!R.asis.length||R.asis.some(a=>!a.nivel||!a.firma);
-  $('asiMsg').textContent=!R.asis.length?'Agrega al menos un asistente.':'A cada asistente le falta marcar S/A/N o firmar.';
-  m('cAsi',asiMal,2);m('cFirCap',!R.firmaCap,3);
-  document.querySelectorAll('#tabs button').forEach(b=>b.classList.toggle('capFalta',falta.includes(+b.dataset.t)));
-  if(R.marcado)pintarAsisMarcas();
-  if(!falta.length)$('regEst').textContent='';
-  return falta;
-}
-function pintarAsisMarcas(){document.querySelectorAll('#rAsis .ac').forEach((d,i)=>{const a=R.asis[i];if(a)d.classList.toggle('mal',!(a.nivel&&a.firma));});}
-$('regGuardar').onclick=()=>{
-  R.marcado=true;const falta=revisar(false);
-  if(falta.length){if(!falta.includes(-1))irTab(Math.min.apply(null,falta));$('regEst').textContent='Revisa lo marcado en rojo.';return;}
-  const b=$('regGuardar');b.disabled=true;b.textContent='Guardando…';$('regEst').textContent='';
-  const p={accion:'guardar',usuario:usuario(),
-    sesion:{pantalla:R.pantalla,fecha:$('rFec').value,hora_inicio:$('rHi').value,hora_fin:$('rHf').value,capacitador:$('rCap').value,lugar:$('rLug').value,tipo:R.tipo,equipos:R.equipos,
-      otros_temas:$('rOtros').value,observaciones:$('rObs').value,firma_capacitador:R.firmaCap,jefe:$('rJefe').value,firma_jefe:$('rJefe').value?R.firmaJefe:''},
-    temas:Object.keys(R.temas).map(k=>({tema:k,explicado:!!R.temas[k].e,practicado:!!R.temas[k].p})),
-    asistentes:R.asis.map(a=>({persona:a.codigo,area:a.area,nivel:a.nivel,firma:a.firma}))};
-  api(p).then(j=>{
-    if(!j.ok){$('regEst').textContent=j.error||'No se pudo guardar.';return;}
-    guardadoCod=j.codigo;huboGuardado=true;sucio=false;
-    $('regForm').style.display='none';$('regPie').style.display='none';$('regListo').style.display='';
-  }).catch(e=>{$('regEst').textContent='No se pudo guardar. Revisa tu conexión y vuelve a intentar.';})
-    .finally(()=>{b.disabled=false;b.textContent='Guardar';});
-};
-
-/* ---------- anular ---------- */
-function anular(cod){
-  const s=SES.find(x=>x.codigo===cod);
-  dialogo('¿Anular esta capacitación?',(s?fmt(s.fecha)+' · '+s.pantalla_nombre:'')+'. Queda en la lista como anulada y no cuenta en el avance.',true).then(m=>{
-    if(!m)return;
-    api({accion:'anular',usuario:usuario(),codigo:cod,motivo:m}).then(j=>{if(!j.ok){toast(j.error||'No se pudo anular');return;}toast('Capacitación anulada');cargarDatos();}).catch(()=>toast('No se pudo anular'));
-  });
-}
 
 /* ---------- evaluar ---------- */
 let eNivel='';
@@ -1296,7 +1282,7 @@ function historial(){
 }
 $('eP').onchange=historial;$('eT').onchange=historial;
 $('eN').onclick=e=>{const b=e.target.closest('button');if(!b)return;eNivel=b.dataset.v;$('eN').querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b));};
-$('btnEva').onclick=()=>abrirEva('',$('fPan').value);
+$('btnEva').onclick=()=>abrirEva('','');
 $('evaX').onclick=()=>$('ovEva').classList.remove('on');
 $('evaGuardar').onclick=()=>{
   $('ceP').classList.toggle('mal',!$('eP').value);$('ceT').classList.toggle('mal',!$('eT').value);$('ceN').classList.toggle('mal',!eNivel);
@@ -1365,17 +1351,18 @@ $('pdfComp').onclick=()=>{
   }).catch(e=>toast('No se pudo preparar el PDF: '+e.message)).finally(()=>{b.disabled=false;b.textContent='Compartir PDF';});
 };
 
+
 /* ---------- Excel LIVES ---------- */
-window.LS_XLS={clase:'btn',ancla:function(){return $('btnEva');},datos:function(){
-  const f=filtros(),col=(campo,titulo,tipo)=>({campo,titulo,tipo});
-  const ses=sesionesFiltradas(f),act=ses.filter(s=>s.estado==='ACTIVA'),pp=porPersona(eventos(f));
-  const filt=[f.area,f.pan&&PAN[f.pan].nombre,f.per&&PER[f.per]&&PER[f.per].nombre,f.des&&('desde '+fmt(f.des)),f.has&&('hasta '+fmt(f.has))].filter(Boolean).join(' · ')||'Sin filtro';
-  const avance=CAT.pantallas.filter(p=>pasaPan(p.codigo,f)).map(p=>{const rp=pp.filter(r=>r.pan===p.codigo),c={S:0,A:0,N:0};rp.forEach(r=>{if(c[r.ultimo]!=null)c[r.ultimo]++;});const t=c.S+c.A+c.N;
+window.LS_XLS={clase:'btn sec',ancla:function(){return $('btnEva');},datos:function(){
+  const col=(campo,titulo,tipo)=>({campo,titulo,tipo});
+  const act=SES.filter(s=>s.estado==='ACTIVA'),pp=porPersona(eventos());
+  const avance=CAT.pantallas.map(p=>{const rp=pp.filter(r=>r.pan===p.codigo),c={S:0,A:0,N:0};rp.forEach(r=>{if(c[r.ultimo]!=null)c[r.ultimo]++;});const t=c.S+c.A+c.N;
     return {area:p.area,pan:p.nombre,ses:act.filter(s=>s.pantalla===p.codigo).length,per:rp.length,S:c.S,A:c.A,N:c.N,pct:t?c.S/t:null};});
-  const det=[];ses.forEach(s=>s.personas.forEach(x=>det.push({fecha:new Date(s.fecha+'T00:00:00'),area:s.area,pan:s.pantalla_nombre,tipo:TIPOS[s.tipo]||s.tipo,cap:s.capacitador_nombre,lugar:s.lugar||'',per:x.nombre,parea:x.area||'',niv:x.nivel?NIVTXT[x.nivel]:'',est:s.estado==='ACTIVA'?'Activa':'Anulada'})));
-  return {titulo:'Capacitación de herramientas',sub:'Filtro: '+filt,origen:'Capacitación de herramientas',
+  const EST={ACTIVA:'Enviada',ABIERTA:'Abierta',ANULADA:'Anulada'};
+  const det=[];SES.forEach(s=>s.personas.forEach(x=>det.push({fecha:new Date(s.fecha+'T00:00:00'),area:s.area,pan:s.pantalla_nombre,tipo:TIPOS[s.tipo]||s.tipo,cap:s.capacitador_nombre,lugar:s.lugar||'',per:x.nombre,parea:x.area||'',niv:x.nivel?NIVTXT[x.nivel]:'',est:EST[s.estado]||s.estado})));
+  return {titulo:'Capacitación de herramientas',sub:'Todas las capacitaciones',origen:'Capacitación de herramientas',
     resumen:[
-      {titulo:'Avance por pantalla',nota:'% la usa sola = personas con nivel «Sí» en su última revisión ÷ personas con nivel. Sin las capacitaciones anuladas.',
+      {titulo:'Avance por pantalla',nota:'% la usa sola = personas con nivel «Sí» en su última revisión ÷ personas con nivel. Solo capacitaciones enviadas (sin abiertas ni anuladas).',
        columnas:[col('area','Área','texto'),col('pan','Pantalla','texto'),col('ses','Capacitaciones','entero'),col('per','Personas','entero'),col('S','S · la usa sola','entero'),col('A','A · con apoyo','entero'),col('N','N · todavía no','entero'),col('pct','% la usa sola','porcentaje')],filas:avance},
       {titulo:'Personas',nota:'Una fila por persona y pantalla; nivel de su última revisión (capacitación o evaluación posterior).',
        columnas:[col('nom','Persona','texto'),col('area','Área','texto'),col('pan','Pantalla','texto'),col('ult','Último nivel','texto'),col('evo','Evolución','texto'),col('fecha','Última revisión','fecha')],
@@ -1385,9 +1372,15 @@ window.LS_XLS={clase:'btn',ancla:function(){return $('btnEva');},datos:function(
 }};
 
 /* ---------- inicio ---------- */
-Promise.all([cargarCatalogos(),cargarDatos().catch(e=>{throw e;})]).then(()=>{pintar();return revisarPermiso();})
-  .catch(e=>error('No se pudieron cargar los datos. Revisa tu conexión.'));
+if(TOKEN_LINK){
+  cargarCatalogos().then(paginaAsistente).catch(()=>error('No se pudo cargar. Revisa tu conexión.'));
+}else{
+  cargarCatalogos().then(()=>{armarPaso1();return Promise.all([cargarDatos(),revisarPermiso()]);})
+    .catch(()=>error('No se pudieron cargar los datos. Revisa tu conexión.'));
+}
+window.addEventListener('beforeunload',e=>{if(!$('asi').classList.contains('on')||A.modo!=='pasar')return;e.preventDefault();e.returnValue='';});
 </script>
+
 <!-- ===== lives-video-instrucciones v1 · 2026-11-30 · botón «▶ Instrucciones»: abre el video de la herramienta
      en una ventana dentro de la misma página. El video está en el almacén privado `instrucciones-videos`;
      la pantalla pide un link que vence en 10 minutos (no hay link público ni botón de descarga). ===== -->
@@ -1433,6 +1426,7 @@ Promise.all([cargarCatalogos(),cargarDatos().catch(e=>{throw e;})]).then(()=>{pi
     }).catch(function(){ msg.textContent='No se pudo cargar el video. Revisa tu conexión y vuelve a intentar.'; });
   };
 }catch(e){}})();</script>
+
 <!-- ===== lives-franja v6.5 (2026-11-17: en celular no se muestran los botones de descargar Excel) · v6.4 (2026-11-10: con mouse, las barras de filtros que se desplazan de lado muestran una manito y se arrastran) · v6.3 (2026-11-10: en celular la barra de filtros ya no se queda fija) · v6.2 (2026-10-27: pestañas ya no se meten en la barra al bajar y subir) · v6.1 · 2026-10-09 · sin franja de estado arriba y sin la palabra "Supabase" (común a todas las herramientas).
      1) La tira de estado de arriba ("Datos al…", "En vivo…", nombre del usuario, fechas) y el aviso "Datos en vivo" NO se ven:
         el contenido empieza arriba del todo. Si la tira trae botones o enlaces (Volver, Atrás, Cambiar, navegación),
