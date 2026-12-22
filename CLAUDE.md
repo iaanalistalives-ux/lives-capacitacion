@@ -16,7 +16,7 @@ Las reglas generales de trabajo están en el repo privado `lives-instrucciones` 
 - Sin botones por persona (`lives-botones`): la herramienta va fuera del portal; quién registra lo decide `cap_puede`.
 - Formato Word en blanco y por pantalla: `AD\entregables\Capacitacion` (generador en `_generador`).
 
-## Base de datos (Supabase lives-datos, registros `Cap01` y `Cap02`)
+## Base de datos (Supabase lives-datos, registros `Cap01`, `Cap02` y `Cap03`; Cap03, 22/12/2026: corrige `listar`, `leer` y `quitar_asistente`, que fallaban desde Cap02)
 - Tablas `cap_parametros` (`registro_libre`), `cap_pantallas` (PAN-0001…), `cap_temas` (TEM-00001…), `cap_videos` (rutas del almacén privado `instrucciones-videos`), `cap_sesiones` (CAP-000001…; estado ABIERTA → ACTIVA o ANULADA; `token` del link y `cerrada_en`), `cap_sesion_temas`, `cap_asistentes` (persona = usuario de Sistemas en MAYÚSCULAS), `cap_evaluaciones` (EVA-000001…).
 - Puerta única `cap_api(p jsonb)`: `catalogos`, `puede`, `listar`, `leer`, `abrir`, `asistencia`, `firmar` (sin permiso: solo con el link, mientras está ABIERTA y hasta 24 h después de abrirla; una vez por persona), `quitar_asistente`, `cerrar`, `guardar` (de una sola vez, se conserva), `anular` (con motivo), `evaluar`, `anular_eval`. Personas: `nombres_sistemas` + `perfiles` (activos).
 - `cap_puede`: Christian siempre; Rodrigo no guarda; sin usuario no; los demás según `registro_libre` (hoy SI).
