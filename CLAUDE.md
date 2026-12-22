@@ -25,3 +25,6 @@ Las reglas generales de trabajo están en el repo privado `lives-instrucciones` 
 ## A Sistemas
 - `cap_puede` es la pieza que reemplazan con su seguridad; en SQL Server se exige usuario para abrir y leer.
 - Exclusivo de Postgres: jsonb, `text[]` en `equipos`, security definer, RLS. Firmas en base64 dentro de la base (pasan a VARCHAR(MAX) o a archivos en su servidor con ruta relativa).
+
+## Franja de título (desde el 22/12/2026, pedido de Christian)
+`index.html` lleva arriba la franja LIVES con logo, nombre y adornos animados propios (birrete, check list que se marca solo y lápiz que escribe; morado), como Cambio de estilo pero con otros dibujos. Bloque `apBandaCss` + `<header id="apBanda">`. Se quita al entregar el paquete a Sistemas.
