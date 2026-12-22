@@ -812,7 +812,7 @@ textarea.inp{min-height:70px;resize:vertical;}
 }
 </style>
 <style id="apBandaCss">/* franja de título de la app: va mientras la app es nuestra; se quita al entregar el paquete a Sistemas (pedido de Christian, 22/12/2026) */
-.apBanda{position:relative;overflow:hidden;display:flex;align-items:center;gap:14px;min-height:54px;padding:6px 22px 16px;
+.apBanda{position:relative;overflow:hidden;display:flex;align-items:center;gap:14px;min-height:54px;padding:6px 22px;
   background:linear-gradient(115deg,#0E3B36 0%,#2B4F7E 50%,#7463C4 100%);color:#fff;box-shadow:0 4px 14px rgba(14,59,54,.18);font-family:Calibri,Arial,sans-serif;}
 .apBanda::before,.apBanda::after{content:"";position:absolute;border-radius:50%;pointer-events:none;}
 .apBanda::before{width:260px;height:260px;right:-60px;top:-150px;background:radial-gradient(circle,rgba(255,176,205,.42),transparent 70%);}
@@ -824,19 +824,14 @@ textarea.inp{min-height:70px;resize:vertical;}
 .apTx span{font-size:11.5px;font-weight:700;color:#E3DBFF;letter-spacing:.6px;text-transform:uppercase;margin-top:2px;}
 .apIco{margin-left:auto;display:flex;gap:18px;align-items:center;position:relative;z-index:1;padding-right:6px;flex:none;}
 .apIco svg{width:32px;height:32px;overflow:visible;}
-.apTrazo{position:absolute;left:0;right:0;bottom:1px;height:12px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='48' height='12'%3E%3Cpath d='M0 8C6 8 7 2 11 2S14 10 18 10 23 5 27 5 31 9 35 9 42 8 48 8' fill='none' stroke='%23E3DBFF' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") repeat-x;opacity:.75;}
-.apLapiz{position:absolute;left:0;bottom:2px;line-height:0;animation:apEscribe 14s linear infinite;}
-@keyframes apEscribe{from{transform:translateX(-24px)}to{transform:translateX(calc(100vw + 10px))}}
-.apLapiz svg{animation:apMano .5s ease-in-out infinite;}
-@keyframes apMano{0%,100%{transform:translateY(0)}50%{transform:translateY(-3px)}}
 .apBorla{transform-origin:20px 9px;animation:apBorla 2.4s ease-in-out infinite;}
 @keyframes apBorla{0%,100%{transform:rotate(-14deg)}50%{transform:rotate(14deg)}}
 .apChk{stroke-dasharray:8;animation:apChk 4.5s ease-in-out infinite both;}
 @keyframes apChk{0%{stroke-dashoffset:8}12%,85%{stroke-dashoffset:0}100%{stroke-dashoffset:8}}
 #asi.pagina{min-height:calc(100vh - 56px);}
-@media(max-width:700px){.apIco svg:first-child{display:none;} .apTx b{white-space:nowrap;} .apLapiz svg{width:13px;height:13px;}}
+@media(max-width:700px){.apIco svg:first-child{display:none;} .apTx b{white-space:nowrap;}}
 @media(max-width:700px){
-  .apBanda{min-height:0;padding:6px 12px 14px;gap:9px;} .apBanda img{height:24px;} .apDiv{height:26px;}
+  .apBanda{min-height:0;padding:8px 12px;gap:9px;} .apBanda img{height:24px;} .apDiv{height:26px;}
   .apTx b{font-size:14px;line-height:1.1;} .apTx span{font-size:10px;margin-top:1px;}
   .apIco{gap:10px;padding-right:0;} .apIco svg{width:25px;height:25px;}
 }
@@ -850,7 +845,6 @@ textarea.inp{min-height:70px;resize:vertical;}
   <span class="apDiv"></span>
   <div class="apTx"><b>Capacitación de herramientas</b><span>Asistencia · Temas · Firmas</span></div>
   <span class="apIco"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8"><path stroke="#fff" d="M12 4L1.5 9 12 14l10.5-5z"/><path stroke="#E3DBFF" d="M6 11.3V16c0 1.6 3 3 6 3s6-1.4 6-3v-4.7"/><g class="apBorla" stroke="#FFC94D"><path d="M20 10v6"/><path d="M19 19l1-3 1 3z" fill="#FFC94D"/></g></svg><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8"><rect x="4" y="3" width="16" height="19" rx="2" stroke="#fff"/><path stroke="#fff" d="M9 3V1.5h6V3"/><path stroke="#E3DBFF" d="M13 8.5h4M13 13h4M13 17.5h4"/><g stroke="#8CF0BE"><path class="apChk" d="M6.8 8.5l1.3 1.3 2.3-2.6"/><path class="apChk" style="animation-delay:.5s" d="M6.8 13l1.3 1.3 2.3-2.6"/><path class="apChk" style="animation-delay:1s" d="M6.8 17.5l1.3 1.3 2.3-2.6"/></g></svg></span>
-  <i class="apTrazo"></i><i class="apLapiz"><svg width="18" height="18" viewBox="0 0 18 18"><path d="M1 17l1.2-4.6L12.6 2l3.4 3.4L5.6 15.8z" fill="#FFC94D" stroke="#7A4E00"/><path d="M1 17l.8-3 2.2 2.2z" fill="#3A2A10"/></svg></i>
 </header>
 <div class="wrap" id="app">
   <div class="msg err" id="err"></div>
